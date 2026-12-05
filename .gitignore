@@ -1,0 +1,35 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Dados e Índices locais (mantendo .gitkeep)
+data/images/*
+!data/images/.gitkeep
+data/indices/*
+!data/indices/.gitkeep
+data/catalog.db
+data/catalog.db-*
+
+# Resultados de experimentos
+experiments/**/results/*
+!experiments/**/results/.gitkeep
+
+# Ambiente e SO
+.env
+.env.local
+.DS_Store
+Thumbs.db
