@@ -3,6 +3,7 @@
 **Disciplina:** TAD0018 — Processamento Digital de Imagens (Turma 01)  
 **Instituição:** Escola Agrícola de Jundiaí (EAJ) / Universidade Federal do Rio Grande do Norte (UFRN)  
 **Projeto:** Unidade III — Recuperação de Informação por Imagem
+**Professor:** Antonino Alves Feitosa Neto
 
 ---
 
