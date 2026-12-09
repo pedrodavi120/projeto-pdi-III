@@ -1,0 +1,4 @@
+# Dependências adicionais do Engenheiro de PDI (Thiago de Lima)
+opencv-python>=4.9.0,<6.0.0
+torch>=2.5.0
+torchvision>=0.20.0
