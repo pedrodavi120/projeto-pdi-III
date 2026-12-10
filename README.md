@@ -27,6 +27,8 @@ projeto-pdi-III/
 ├── backend/
 │   ├── pyproject.toml           # Configuração do pytest
 │   ├── requirements.txt         # Dependências base do servidor FastAPI
+│   ├── requirements-pdi.txt     # Dependências dos extratores (OpenCV, PyTorch)
+│   ├── requirements-ir.txt      # Dependências de recuperação vetorial (FAISS)
 │   ├── app/
 │   │   ├── main.py              # Ponto de entrada FastAPI + CORS + handlers de erro
 │   │   ├── core/
@@ -53,8 +55,11 @@ projeto-pdi-III/
     ├── Projeto_da_Unidade_III.pdf
     ├── ARCHITECTURE.md          # Arquitetura detalhada, diagramas UML e matriz RF/RN
     ├── EXPERIMENTAL_DESIGN_ARCHITECT.md
+    ├── EXPERIMENTAL_DESIGN_PDI.md
+    ├── EXPERIMENTAL_DESIGN_IR.md
     └── reports/
-        └── relatorio_arquiteto_pedro_davi.md
+        ├── relatorio_arquiteto_pedro_davi.md
+        └── relatorio_pdi_thiago_lima.md
 ```
 
 ---
@@ -86,7 +91,7 @@ cp .env.example .env
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-pdi.txt -r requirements-ir.txt
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -95,7 +100,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-pdi.txt -r requirements-ir.txt
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
