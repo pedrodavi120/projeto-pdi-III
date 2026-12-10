@@ -1,17 +1,17 @@
-# Guia de Integração — Engenheiro de Recuperação de Informação (Cleiton Mizael)
+# Módulo de Recuperação de Informação — FAISS (Cleiton Mizael)
 
-Este diretório contém o adaptador FAISS usado pelo servidor para indexação e busca por similaridade em ambas as abordagens (`traditional` e `deep`).
+Este diretório contém o adaptador FAISS (`FaissVectorIndex`) utilizado pelo servidor para indexação vetorial e busca por similaridade em ambas as abordagens (`traditional` — 35D e `deep` — 384D).
 
-## O que você precisa implementar
+## Implementação (`backend/app/modules/retrieval/faiss_index.py`)
 
-Arquivo: `backend/app/modules/retrieval/faiss_index.py` (`FaissVectorIndex(BaseVectorIndex)`).
-
-- Requisitos: **RF05, RF06, RN02, RN06**
-- Métodos obrigatórios:
-  - `add(image_ids, vectors)`: recebe `image_ids: list[str]` e `vectors: np.ndarray` de shape `(N, D)` em `float32`.
-  - `search(query_vector, top_k)`: recebe vetor 1D `float32` e retorna até `min(top_k, size())` objetos `IndexMatch(image_id, score, distance, rank)`, ordenados do maior `score` (mais similar) para o menor, com `rank` começando em `1`.
-  - `save(path)` e `load(path)`: persiste e recarrega o índice FAISS (`path` em `data/indices/<approach>.faiss`) juntamente com o mapeamento `faiss_idx -> image_id` (ex.: `path.with_suffix('.meta.json')`).
-  - `size()`: retorna o total de vetores atualmente no índice.
-  - `reset(dimension)`: reinicia o índice para uma nova indexação completa da coleção.
-- Alterar `is_implemented` para `True`.
-- Caso adicione `faiss-cpu`, documente-a em `backend/requirements-ir.txt`.
+- **Requisitos atendidos:** `RF05`, `RF06`, `RN02`, `RN06`
+- **Contrato implementado:** `BaseVectorIndex` (`backend/app/core/interfaces/vector_index.py`)
+- **Métricas suportadas:**
+  - `cosine` (padrão em produção): normalização L2 em cópia contígua + `METRIC_INNER_PRODUCT` (`score ∈ [-1, 1]`, `distance = 1 - score`).
+  - `l2`: `METRIC_L2` com conversão para distância Euclidiana real e `score = 1 / (1 + distance)`.
+- **Estruturas FAISS suportadas:**
+  - `flat` (padrão em produção): `IndexFlatIP` / `IndexFlatL2` (busca exata).
+  - `ivf_flat`: `IndexIVFFlat` (configurável por `nlist` e `nprobe`).
+  - `hnsw`: `IndexHNSWFlat` (configurável por `hnsw_m`, `ef_construction` e `ef_search`).
+- **Persistência:** grava o índice binário em `data/indices/<approach>.faiss` acompanhado de `data/indices/<approach>.meta.json` com dimensão, métrica, parâmetros e mapeamento posicional `faiss_idx -> image_id`.
+- **Dependências:** listadas em `backend/requirements-ir.txt` (`faiss-cpu`, `matplotlib`).
