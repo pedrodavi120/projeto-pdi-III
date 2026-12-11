@@ -1,14 +1,14 @@
 # Desenho Experimental — Engenheiro de PDI (Thiago de Lima)
 
-**Objetivo Geral (Seção 3.2 do Projeto):** avaliar a qualidade das representações visuais produzidas pelas abordagens **Tradicional** (segmentação por Otsu + morfologia e descritores de forma, cor e textura) e **Profunda** (DINOv2 pré-treinado) sobre a base de folhas (*Swedish Leaf*), investigando a qualidade da segmentação e os limites das transformações geométricas e alterações de aparência em que as características preservam a similaridade e a classe do objeto.
+**Objetivo Geral (Seção 3.2 do Projeto):** avaliar a qualidade das representações visuais produzidas pelas abordagens **Tradicional** (segmentação por Otsu + morfologia e descritores de forma, cor e textura) e **Profunda** (DINOv2 pré-treinado) na tarefa de **identificação de imagens**, investigando a qualidade da segmentação e os limites das transformações geométricas e alterações de aparência em que as características preservam a similaridade e identificam corretamente o objeto específico na coleção.
 
 ---
 
 ## 1. Formulação das Hipóteses
 
 - **H1 (Efeito da Segmentação):** Na abordagem tradicional, a qualidade da máscara binária (separação correta entre folha e fundo) impacta diretamente os descritores de forma, cor e textura; quando a segmentação isola bem a folha, o fundo é ignorado.
-- **H2 (Transformações Geométricas):** Os Momentos de Hu preservam bem rotação, translação, escala moderada e espelhamento, mas descritores como a razão de aspecto do retângulo envolvente e o cisalhamento degradam a similaridade tradicional mais rápido do que no DINOv2.
-- **H3 (Alterações de Brilho, Contraste e Textura):** Alterações fortes de brilho/contraste e borramento reduzem a similaridade principalmente na abordagem tradicional (por afetarem o histograma HSV, os níveis de cinza e o limiar de Otsu), enquanto o DINOv2 tende a manter maior robustez semântica até níveis moderados.
+- **H2 (Transformações Geométricas):** Na tarefa de identificação exata da imagem, variações moderadas de escala preservam bem a representação, enquanto rotações de 90°, espelhamento, translações grandes e cisalhamento reduzem a similaridade tradicional e a taxa de identificação por afetarem a razão de aspecto do retângulo envolvente, o sinal do 7º Momento de Hu ou o recorte nas bordas.
+- **H3 (Alterações de Brilho, Contraste e Textura):** Alterações fortes de brilho/contraste e ruído intenso degradam principalmente a abordagem tradicional (por afetarem o limiar de Otsu e o histograma HSV), enquanto o DINOv2 tende a manter maior robustez na identificação da imagem específica.
 
 ---
 
@@ -29,11 +29,11 @@
 
 ### 2.2 Variáveis Dependentes (Medidas)
 1. **Similaridade do Cosseno (Original vs. Transformada):** produto escalar entre o vetor normalizado da imagem original e o da imagem transformada (varia de $-1$ a $1$; quanto mais próximo de $1$, maior a preservação da representação).
-2. **Taxa de Acerto Top-1 por Classe (%):** percentual de consultas transformadas cujo vizinho mais próximo na coleção indexada (450 imagens) pertence à mesma classe da folha original — usada para definir objetivamente o **limite útil** de cada transformação.
+2. **Taxa de Identificação Top-1 e Top-5 (%):** percentual de consultas transformadas em que a **imagem exata correspondente (`image_id` idêntico)** é recuperada em 1º lugar (Top-1) ou entre os 5 primeiros resultados (Top-5) na coleção indexada de 450 imagens — usada para definir objetivamente o **limite útil** de cada transformação na identificação do objeto.
 
 ### 2.3 Variáveis Controladas
-- Mesma coleção indexada de **450 imagens** (15 classes, 30 imagens por classe em `data/images/`).
-- Mesmo conjunto de **15 imagens externas** (1 por classe, de `C:\swedish-leaf-queries`), nunca presentes na coleção.
+- Mesma coleção indexada de **450 imagens únicas** (em `data/images/` e `data/catalog.db`).
+- Mesmo conjunto fixo de **15 imagens de referência** distribuídas ao longo da coleção, submetidas às mesmas transformações.
 - Mesma cor de preenchimento nas bordas durante rotações/translações/cisalhamentos (estimada pela mediana das bordas da imagem original, evitando bordas pretas artificiais).
 
 ### 2.4 Fontes de Ruído e Mitigação
@@ -41,7 +41,7 @@
 | :--- | :--- |
 | Bordas pretas artificiais criadas ao girar ou transladar | Preenchimento das bordas com a cor média/mediana do fundo original da imagem. |
 | Semente aleatória na geração de ruído Gaussiano | Uso de semente fixa (`seed=42`) no gerador NumPy para garantir reprodutibilidade. |
-| Viés de escolher apenas uma classe fácil | Avaliação distribuída em todas as 15 classes de folhas da coleção. |
+| Viés de escolher apenas um tipo de folha | Seleção distribuída de 15 imagens distintas ao longo de toda a coleção. |
 
 ---
 
@@ -49,6 +49,7 @@
 
 ```powershell
 python experiments/pdi/run_pdi_experiments.py
+python experiments/pdi/render_tables.py
 ```
 
-Os resultados (CSV, JSON e gráficos PNG) são salvos automaticamente em `experiments/pdi/results/`.
+Os resultados (CSV, JSON e gráficos/tabelas PNG) são salvos automaticamente em `experiments/pdi/results/`.

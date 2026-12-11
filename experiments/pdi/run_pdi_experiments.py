@@ -1,5 +1,6 @@
 # Experimentos do Engenheiro de PDI (Thiago de Lima)
-# Avalia: (1) qualidade visual da segmentação e (2) impacto/limites de transformações geométricas e de aparência.
+# Avalia: (1) qualidade visual da segmentação e (2) impacto/limites de transformações geométricas
+# e de aparência na identificação exata da imagem (Top-1 e Top-5 por image_id).
 
 from __future__ import annotations
 
@@ -26,7 +27,6 @@ from app.storage.catalog import ImageCatalog
 from app.storage.file_store import ImageFileStore
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
-QUERIES_DIR = Path(r"C:\swedish-leaf-queries")
 
 
 def _encode_jpg(rgb: np.ndarray) -> bytes:
@@ -35,15 +35,9 @@ def _encode_jpg(rgb: np.ndarray) -> bytes:
     return buf.getvalue()
 
 
-def _load_rgb(path: Path, max_side: int = 512) -> np.ndarray:
-    with Image.open(path) as img:
-        rgb = img.convert("RGB")
-        w, h = rgb.size
-        longest = max(w, h)
-        if longest > max_side:
-            scale = max_side / float(longest)
-            rgb = rgb.resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.Resampling.LANCZOS)
-        return np.asarray(rgb, dtype=np.uint8)
+def _bytes_to_rgb(raw_bytes: bytes) -> np.ndarray:
+    with Image.open(io.BytesIO(raw_bytes)) as img:
+        return np.asarray(img.convert("RGB"), dtype=np.uint8)
 
 
 def _border_color(rgb: np.ndarray) -> tuple[int, int, int]:
@@ -96,15 +90,15 @@ def _apply_noise(rgb: np.ndarray, sigma: float, rng: np.random.Generator) -> np.
     return np.clip(rgb.astype(np.float32) + noise, 0, 255).astype(np.uint8)
 
 
-def _save_segmentation_examples(sample_paths: list[tuple[str, Path]]) -> None:
+def _save_segmentation_examples(samples: list[tuple[str, bytes]]) -> None:
     """Gera figura comparando Imagem Original | Máscara Otsu+Morfologia | Contorno Extraído."""
-    chosen = sample_paths[:4]
+    chosen = samples[:4]
     fig, axes = plt.subplots(len(chosen), 3, figsize=(9, 3 * len(chosen)))
     if len(chosen) == 1:
         axes = np.expand_dims(axes, axis=0)
 
-    for row_idx, (cls_name, img_path) in enumerate(chosen):
-        rgb = _load_rgb(img_path)
+    for row_idx, (label_name, raw_bytes) in enumerate(chosen):
+        rgb = _bytes_to_rgb(raw_bytes)
         gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
         mask, contour = TraditionalFeatureExtractor._segment_object(gray)
         overlay = rgb.copy()
@@ -112,7 +106,7 @@ def _save_segmentation_examples(sample_paths: list[tuple[str, Path]]) -> None:
             cv2.drawContours(overlay, [contour], -1, (220, 30, 30), 3)
 
         axes[row_idx, 0].imshow(rgb)
-        axes[row_idx, 0].set_title(f"{cls_name} — Original")
+        axes[row_idx, 0].set_title(f"{label_name} — Original")
         axes[row_idx, 1].imshow(mask, cmap="gray")
         axes[row_idx, 1].set_title("Máscara (Otsu + Morfologia)")
         axes[row_idx, 2].imshow(overlay)
@@ -126,10 +120,10 @@ def _save_segmentation_examples(sample_paths: list[tuple[str, Path]]) -> None:
     plt.close(fig)
 
 
-def _build_collection_matrix(
+def _load_collection_and_vectors(
     trad: TraditionalFeatureExtractor,
     deep: DinoV2FeatureExtractor,
-) -> tuple[np.ndarray, np.ndarray, list[str]]:
+) -> tuple[list, ImageFileStore, np.ndarray, np.ndarray, list[str]]:
     settings = Settings.from_env()
     catalog = ImageCatalog(settings.db_path)
     file_store = ImageFileStore(
@@ -139,25 +133,39 @@ def _build_collection_matrix(
     )
     records, _ = catalog.list_paginated(limit=2000, offset=0)
 
-    trad_vecs: list[np.ndarray] = []
-    deep_vecs: list[np.ndarray] = []
-    categories: list[str] = []
-
     cache_path = RESULTS_DIR / "collection_cache.npz"
     if cache_path.exists():
         data = np.load(cache_path, allow_pickle=False)
-        return data["trad_mat"], data["deep_mat"], data["categories"].tolist()
+        if "image_ids" in data and len(data["image_ids"]) == len(records):
+            return records, file_store, data["trad_mat"], data["deep_mat"], data["image_ids"].tolist()
+
+    trad_vecs: list[np.ndarray] = []
+    deep_vecs: list[np.ndarray] = []
+    image_ids: list[str] = []
 
     for rec in records:
         raw = file_store.read_bytes(rec.stored_filename)
         trad_vecs.append(trad.extract(raw).vector)
         deep_vecs.append(deep.extract(raw).vector)
-        categories.append(rec.category or "unknown")
+        image_ids.append(rec.id)
 
     trad_mat = np.vstack(trad_vecs)
     deep_mat = np.vstack(deep_vecs)
-    np.savez_compressed(cache_path, trad_mat=trad_mat, deep_mat=deep_mat, categories=np.array(categories))
-    return trad_mat, deep_mat, categories
+    np.savez_compressed(
+        cache_path,
+        trad_mat=trad_mat,
+        deep_mat=deep_mat,
+        image_ids=np.array(image_ids),
+    )
+    return records, file_store, trad_mat, deep_mat, image_ids
+
+
+def _select_reference_instances(records: list, count: int = 15) -> list:
+    """Seleciona 15 imagens distintas distribuídas uniformemente pela coleção."""
+    if len(records) <= count:
+        return records
+    step = len(records) // count
+    return [records[i * step] for i in range(count)]
 
 
 def _plot_group(rows: list[dict], group_name: str, transforms_order: list[str], out_name: str) -> None:
@@ -191,26 +199,24 @@ def main() -> None:
     trad = TraditionalFeatureExtractor()
     deep = DinoV2FeatureExtractor()
 
-    # Seleciona 1 imagem externa por classe de C:\swedish-leaf-queries
-    class_dirs = sorted(
-        [d for d in QUERIES_DIR.iterdir() if d.is_dir()],
-        key=lambda d: (len(d.name), d.name),
-    )
-    sample_queries: list[tuple[str, Path]] = []
-    for d in class_dirs:
-        files = sorted([f for f in d.iterdir() if f.is_file()])
-        if files:
-            cls_name = d.name[:-1] if d.name.endswith("q") else d.name
-            sample_queries.append((cls_name, files[0]))
+    print("Carregando coleção (450 imagens) e vetores de referência...")
+    records, file_store, trad_mat, deep_mat, image_ids = _load_collection_and_vectors(trad, deep)
+    id_to_idx = {img_id: idx for idx, img_id in enumerate(image_ids)}
 
-    print(f"Gerando exemplos de segmentação para {min(4, len(sample_queries))} classes...")
-    _save_segmentation_examples(sample_queries)
+    ref_records = _select_reference_instances(records, count=15)
+    seg_samples = [(rec.label or rec.id[:8], file_store.read_bytes(rec.stored_filename)) for rec in ref_records[:4]]
 
-    print("Extraindo vetores da coleção (450 imagens) para avaliação Top-1 por classe...")
-    trad_mat, deep_mat, col_cats = _build_collection_matrix(trad, deep)
-    col_cats_arr = np.array(col_cats)
+    print("Gerando exemplos de segmentação para 4 imagens da coleção...")
+    _save_segmentation_examples(seg_samples)
 
-    # Definição dos experimentos (transformação, rótulo do nível, função)
+    # Vetores originais das 15 instâncias de referência
+    orig_data = []
+    for rec in ref_records:
+        raw = file_store.read_bytes(rec.stored_filename)
+        rgb = _bytes_to_rgb(raw)
+        idx = id_to_idx[rec.id]
+        orig_data.append((idx, rgb, trad_mat[idx], deep_mat[idx]))
+
     experiments = [
         ("Escala", "0.50x", lambda img: _apply_scale(img, 0.50)),
         ("Escala", "0.75x", lambda img: _apply_scale(img, 0.75)),
@@ -255,19 +261,13 @@ def main() -> None:
         ("Textura (Ruído)", "Sigma 40", lambda img: _apply_noise(img, 40.0, rng)),
     ]
 
-    # Pré-calcula vetores originais das 15 imagens de consulta
-    orig_data = []
-    for cls_name, q_path in sample_queries:
-        rgb = _load_rgb(q_path)
-        raw = _encode_jpg(rgb)
-        orig_data.append((cls_name, rgb, trad.extract(raw).vector, deep.extract(raw).vector))
-
     summary_rows: list[dict] = []
     for t_name, level, fn in experiments:
         trad_sims, deep_sims = [], []
-        trad_hits, deep_hits = 0, 0
+        trad_top1, trad_top5 = 0, 0
+        deep_top1, deep_top5 = 0, 0
 
-        for cls_name, rgb, v_trad_orig, v_deep_orig in orig_data:
+        for target_idx, rgb, v_trad_orig, v_deep_orig in orig_data:
             transformed = fn(rgb)
             raw_t = _encode_jpg(transformed)
 
@@ -277,12 +277,19 @@ def main() -> None:
             trad_sims.append(float(np.dot(v_trad_orig, v_trad_t)))
             deep_sims.append(float(np.dot(v_deep_orig, v_deep_t)))
 
-            trad_top1_idx = int(np.argmax(trad_mat @ v_trad_t))
-            deep_top1_idx = int(np.argmax(deep_mat @ v_deep_t))
-            if col_cats_arr[trad_top1_idx] == cls_name:
-                trad_hits += 1
-            if col_cats_arr[deep_top1_idx] == cls_name:
-                deep_hits += 1
+            trad_scores = trad_mat @ v_trad_t
+            trad_rank = np.argsort(-trad_scores)[:5]
+            if int(trad_rank[0]) == target_idx:
+                trad_top1 += 1
+            if target_idx in trad_rank.tolist():
+                trad_top5 += 1
+
+            deep_scores = deep_mat @ v_deep_t
+            deep_rank = np.argsort(-deep_scores)[:5]
+            if int(deep_rank[0]) == target_idx:
+                deep_top1 += 1
+            if target_idx in deep_rank.tolist():
+                deep_top5 += 1
 
         n_q = len(orig_data)
         row = {
@@ -290,13 +297,19 @@ def main() -> None:
             "level": level,
             "trad_cos_sim": round(float(np.mean(trad_sims)), 4),
             "trad_cos_std": round(float(np.std(trad_sims)), 4),
-            "trad_top1_acc": round(100.0 * trad_hits / n_q, 1),
+            "trad_top1_acc": round(100.0 * trad_top1 / n_q, 1),
+            "trad_top5_acc": round(100.0 * trad_top5 / n_q, 1),
             "deep_cos_sim": round(float(np.mean(deep_sims)), 4),
             "deep_cos_std": round(float(np.std(deep_sims)), 4),
-            "deep_top1_acc": round(100.0 * deep_hits / n_q, 1),
+            "deep_top1_acc": round(100.0 * deep_top1 / n_q, 1),
+            "deep_top5_acc": round(100.0 * deep_top5 / n_q, 1),
         }
         summary_rows.append(row)
-        print(f"[{t_name} | {level}] Trad sim={row['trad_cos_sim']:.3f} (Top1={row['trad_top1_acc']}%) | DINOv2 sim={row['deep_cos_sim']:.3f} (Top1={row['deep_top1_acc']}%)")
+        print(
+            f"[{t_name} | {level}] "
+            f"Trad sim={row['trad_cos_sim']:.3f} (Top1={row['trad_top1_acc']}%, Top5={row['trad_top5_acc']}%) | "
+            f"DINOv2 sim={row['deep_cos_sim']:.3f} (Top1={row['deep_top1_acc']}%, Top5={row['deep_top5_acc']}%)"
+        )
 
     csv_path = RESULTS_DIR / "resultados_transformacoes.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
@@ -320,7 +333,7 @@ def main() -> None:
         "grafico_aparencia.png",
     )
 
-    print(f"\nExperimentos concluídos! Arquivos salvos em: {RESULTS_DIR}")
+    print(f"\nExperimentos de identificação concluídos! Arquivos salvos em: {RESULTS_DIR}")
 
 
 if __name__ == "__main__":

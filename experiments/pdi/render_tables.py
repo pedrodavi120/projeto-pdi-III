@@ -14,10 +14,12 @@ def render_table(filtered_rows: list[dict], title: str, out_path: Path) -> None:
     headers = [
         "Transformação",
         "Nível",
-        "Tradicional\n(Sim.)",
-        "Tradicional\n(Top-1)",
+        "Trad.\n(Sim.)",
+        "Trad.\n(Top-1)",
+        "Trad.\n(Top-5)",
         "DINOv2\n(Sim.)",
         "DINOv2\n(Top-1)",
+        "DINOv2\n(Top-5)",
     ]
     cell_text = []
     for r in filtered_rows:
@@ -30,14 +32,16 @@ def render_table(filtered_rows: list[dict], title: str, out_path: Path) -> None:
                 lvl,
                 f"{r['trad_cos_sim']:.3f}".replace(".", ","),
                 f"{r['trad_top1_acc']:.1f}%".replace(".", ","),
+                f"{r['trad_top5_acc']:.1f}%".replace(".", ","),
                 f"{r['deep_cos_sim']:.3f}".replace(".", ","),
                 f"{r['deep_top1_acc']:.1f}%".replace(".", ","),
+                f"{r['deep_top5_acc']:.1f}%".replace(".", ","),
             ]
         )
 
     n_rows = len(cell_text) + 1
     fig_h = max(3.5, 0.34 * n_rows + 0.9)
-    fig, ax = plt.subplots(figsize=(8.8, fig_h))
+    fig, ax = plt.subplots(figsize=(9.8, fig_h))
     ax.axis("off")
 
     table = ax.table(
@@ -45,10 +49,10 @@ def render_table(filtered_rows: list[dict], title: str, out_path: Path) -> None:
         colLabels=headers,
         loc="center",
         cellLoc="center",
-        colWidths=[0.27, 0.15, 0.145, 0.145, 0.145, 0.145],
+        colWidths=[0.23, 0.13, 0.105, 0.105, 0.105, 0.105, 0.11, 0.11],
     )
     table.auto_set_font_size(False)
-    table.set_fontsize(9.5)
+    table.set_fontsize(9.0)
     table.scale(1, 1.4)
 
     for (row_idx, col_idx), cell in table.get_celld().items():
@@ -93,7 +97,7 @@ def main() -> None:
     ]
     render_table(
         geom_rows,
-        "Tabela 1 – Resultados das transformações geométricas (Similaridade do Cosseno e Top-1)",
+        "Tabela 1 – Identificação nas transformações geométricas (Similaridade, Top-1 e Top-5)",
         RESULTS_DIR / "tabela_geometricas.png",
     )
 
@@ -105,7 +109,7 @@ def main() -> None:
     ]
     render_table(
         app_rows,
-        "Tabela 2 – Resultados das alterações de aparência (Similaridade do Cosseno e Top-1)",
+        "Tabela 2 – Identificação nas alterações de aparência (Similaridade, Top-1 e Top-5)",
         RESULTS_DIR / "tabela_aparencia.png",
     )
     print("OK: tabelas geradas")

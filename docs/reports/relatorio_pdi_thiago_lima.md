@@ -13,9 +13,9 @@
 
 ## 1. INTRODUÇÃO
 
-Sistemas de Recuperação de Informação por Imagem (*Content-Based Image Retrieval* — CBIR) permitem buscar imagens visualmente semelhantes em uma coleção a partir de uma imagem de consulta. Para que essa comparação seja possível, cada imagem precisa ser convertida em um vetor numérico capaz de representar suas características visuais de forma consistente tanto na etapa de indexação quanto na etapa de consulta.
+Sistemas de Recuperação de Informação por Imagem (*Content-Based Image Retrieval* — CBIR) permitem identificar e recuperar imagens visualmente semelhantes em uma coleção a partir de uma imagem de consulta. Para que essa identificação seja possível, cada imagem precisa ser convertida em um vetor numérico capaz de representar suas características visuais de forma consistente tanto na etapa de indexação quanto na etapa de consulta.
 
-No projeto da Unidade III da disciplina de Processamento Digital de Imagens, o sistema foi dividido em três papéis complementares: Arquitetura de Software, Engenharia de PDI e Engenharia de Recuperação de Informação. Este relatório trata especificamente das responsabilidades do Engenheiro de PDI, que envolvem a definição e implementação das técnicas de segmentação, representação, descrição e extração de características nas abordagens tradicional e profunda, bem como a validação experimental da qualidade dessas representações diante de variações visuais nos objetos de interesse.
+No projeto da Unidade III da disciplina de Processamento Digital de Imagens, o sistema foi dividido em três papéis complementares: Arquitetura de Software, Engenharia de PDI e Engenharia de Recuperação de Informação. Este relatório trata especificamente das responsabilidades do Engenheiro de PDI, que envolvem a definição e implementação das técnicas de segmentação, representação, descrição e extração de características nas abordagens tradicional e profunda, bem como a validação experimental da capacidade dessas representações de **identificar a imagem específica** diante de transformações geométricas e alterações de aparência.
 
 ---
 
@@ -25,7 +25,7 @@ Para garantir compatibilidade com a indexação vetorial no FAISS e consistênci
 
 ### 2.1 Abordagem Tradicional de PDI
 
-Na abordagem tradicional, aplicou-se a sequência clássica de PDI: pré-processamento, segmentação, representação e descrição. O problema escolhido utiliza imagens de folhas da base *Swedish Leaf*, em que cada fotografia apresenta uma folha principal sobre fundo claro.
+Na abordagem tradicional, aplicou-se a sequência clássica de PDI: pré-processamento, segmentação, representação e descrição. A coleção utilizada reúne 450 imagens individuais de folhas (base *Swedish Leaf*), em que cada fotografia apresenta uma folha principal sobre fundo claro.
 
 O processo de segmentação segue quatro etapas sequenciais:
 1. **Conversão para escala de cinza e suavização:** a imagem RGB é convertida para níveis de cinza e filtrada com um filtro Gaussiano (máscara 5×5) para reduzir ruídos pontuais antes da binarização.
@@ -52,16 +52,16 @@ A inferência é executada em modo de avaliação (`eval`) e sem cálculo de gra
 
 ### 3.1 Objetivo e Hipóteses
 
-O experimento tem como objetivo avaliar a qualidade da segmentação tradicional e identificar os limites das transformações geométricas e alterações de aparência em que as representações tradicional e profunda continuam adequadas à recuperação das folhas.
+O experimento tem como objetivo avaliar a qualidade da segmentação tradicional e identificar os limites das transformações geométricas e alterações de aparência em que as representações tradicional e profunda conseguem **identificar a imagem exata** na coleção.
 
 Foram formuladas três hipóteses:
-- **H1:** A segmentação por Otsu + morfologia isola adequadamente a folha em fundo uniforme, mas erros de segmentação causados por baixo contraste ou ruído forte degradam diretamente os descritores tradicionais.
-- **H2:** Na abordagem tradicional, variações de escala moderada preservam bem a representação, enquanto rotações de 90°, espelhamento e cisalhamento reduzem a similaridade por afetarem a razão de aspecto do retângulo envolvente e o sinal do 7° Momento de Hu.
-- **H3:** Alterações intensas de brilho e ruído afetam mais a abordagem tradicional (por deslocarem o limiar de Otsu e os valores HSV) do que o modelo DINOv2.
+- **H1:** A segmentação por Otsu + morfologia isola adequadamente a folha em fundo uniforme, mas erros de segmentação causados por baixo contraste ou cortes nas bordas degradam diretamente os descritores tradicionais.
+- **H2:** Na abordagem tradicional, variações moderadas de escala e rotações de 15° e 180° preservam bem a identificação, enquanto rotações de 90°, espelhamento, translações grandes e cisalhamento reduzem a similaridade e a taxa de identificação por afetarem a razão de aspecto do retângulo envolvente, o sinal do 7° Momento de Hu ou o recorte da folha.
+- **H3:** Alterações intensas de brilho e contraste afetam mais a abordagem tradicional (por deslocarem o limiar de Otsu e os valores HSV), enquanto em ruído e borramento moderados o filtro Gaussiano do pré-processamento ajuda a preservar a máscara tradicional.
 
 ### 3.2 Base de Imagens e Variáveis do Experimento
 
-Utilizou-se um subconjunto da base *Swedish Leaf* composto por 15 classes (`leaf1` a `leaf15`), com 30 imagens por classe na coleção indexada (450 imagens no total), padronizadas em JPEG com lado maior de até 512 pixels. Para as consultas, separaram-se 15 imagens externas (1 por classe) que nunca integraram a coleção indexada.
+Utilizou-se uma coleção indexada com **450 imagens únicas** de folhas (padronizadas em JPEG com lado maior de até 512 pixels). Para avaliar a identificação de instâncias, selecionaram-se **15 imagens de referência** distribuídas ao longo da coleção, submetidas a transformações para simular consultas com variações visuais da mesma folha.
 
 As variáveis do experimento foram definidas da seguinte forma:
 - **Variáveis independentes:**
@@ -69,13 +69,13 @@ As variáveis do experimento foram definidas da seguinte forma:
   - Transformações geométricas: Escala (`0.50x`, `0.75x`, `1.00x`, `1.25x`, `1.50x`), Translação (`0%`, `10%`, `20%`, `30%`), Rotação (`0°`, `15°`, `45°`, `90°`, `135°`, `180°`), Espelhamento (Horizontal e Vertical) e Cisalhamento (`0.0`, `0.1`, `0.2`, `0.3`, `0.4`);
   - Alterações de aparência: Brilho (`-60`, `-30`, `0`, `+30`, `+60`), Contraste (`0.50x`, `0.75x`, `1.00x`, `1.25x`, `1.50x`), Borramento Gaussiano (kernels `3×3`, `7×7`, `11×11`) e Ruído Gaussiano ($\sigma \in \{10, 25, 40\}$).
 - **Variáveis dependentes:**
-  - Similaridade do Cosseno média: produto escalar entre o vetor normalizado da imagem original e o da imagem transformada (de 0 a 1 para vetores alinhados);
-  - Taxa de acerto Top-1 por classe (%): percentual de consultas transformadas cujo vizinho mais próximo na coleção de 450 imagens pertence à classe correta da folha.
-- **Variáveis controladas:** mesmo conjunto fixo de 450 imagens na coleção, mesmas 15 imagens de consulta e mesma cor de preenchimento de bordas (estimada pela mediana das bordas originais) durante rotações, translações e cisalhamentos.
+  - Similaridade do Cosseno média: produto escalar entre o vetor normalizado da imagem original e o da imagem transformada;
+  - Taxa de identificação Top-1 e Top-5 (%): percentual de consultas transformadas em que a **imagem exata correspondente (`image_id` idêntico)** aparece em 1º lugar (Top-1) ou entre os 5 primeiros resultados (Top-5) na coleção de 450 imagens.
+- **Variáveis controladas:** mesmo conjunto fixo de 450 imagens na coleção, mesmas 15 imagens de referência e mesma cor de preenchimento de bordas (estimada pela mediana das bordas originais) durante rotações, translações e cisalhamentos.
 
 ### 3.3 Fontes de Ruído, Métricas e Protocolo de Execução
 
-Para evitar que transformações geométricas criassem bordas pretas artificiais (que distorceriam o limiar de Otsu e o histograma), as regiões vazias criadas por rotação, translação e cisalhamento foram preenchidas com a cor mediana do fundo original. Nos testes com ruído Gaussiano, utilizou-se semente aleatória fixa (`seed=42`) para garantir reprodutibilidade. O critério adotado para identificar o **limite útil** de uma transformação foi a observação do ponto em que a similaridade cosseno cai de forma acentuada ou a taxa de acerto Top-1 fica abaixo do patamar inicial da abordagem.
+Para evitar que transformações geométricas criassem bordas pretas artificiais (que distorceriam o limiar de Otsu e o histograma), as regiões vazias criadas por rotação, translação e cisalhamento foram preenchidas com a cor mediana do fundo original. Nos testes com ruído Gaussiano, utilizou-se semente aleatória fixa (`seed=42`) para garantir reprodutibilidade. O critério adotado para identificar o **limite útil** de uma transformação foi o ponto em que a similaridade cosseno cai de forma acentuada ou a taxa de identificação Top-1 cai abaixo do patamar aceitável de recuperação da instância.
 
 ---
 
@@ -85,9 +85,9 @@ Para evitar que transformações geométricas criassem bordas pretas artificiais
 
 ![Exemplos de segmentação tradicional](../../experiments/pdi/results/segmentacao_exemplos.png)
 
-A Figura 1 apresenta exemplos da etapa de segmentação tradicional aplicada a quatro classes distintas de folhas. Observa-se que a combinação de suavização Gaussiana, limiarização de Otsu e morfologia matemática conseguiu separar a folha do fundo e extrair o contorno principal de forma limpa, preservando bordas serrilhadas e recortes característicos.
+A Figura 1 apresenta exemplos da etapa de segmentação tradicional aplicada a quatro imagens da coleção. Observa-se que a combinação de suavização Gaussiana, limiarização de Otsu e morfologia matemática conseguiu separar a folha do fundo e extrair o contorno principal de forma limpa, preservando bordas serrilhadas e recortes característicos.
 
-Como critério de qualidade da segmentação, verificou-se que, quando o contraste entre folha e fundo é preservado, a máscara cobre exclusivamente o objeto de interesse, garantindo que o histograma HSV e as estatísticas em cinza não sejam contaminados pelo fundo. Por outro lado, em condições de ruído severo ou aumento excessivo de brilho, parte da folha passa a se confundir com o fundo durante a limiarização, alterando simultaneamente a forma do contorno e os descritores de cor e textura.
+Como critério de qualidade da segmentação, verificou-se que, quando o contraste entre folha e fundo é preservado, a máscara cobre exclusivamente o objeto de interesse, garantindo que o histograma HSV e as estatísticas em cinza não sejam contaminados pelo fundo. Por outro lado, em condições de aumento excessivo de brilho ou redução de contraste, parte da folha passa a se confundir com o fundo durante a limiarização, prejudicando a identificação exata da imagem.
 
 ### 4.2 Influência das Transformações Geométricas
 
@@ -96,12 +96,12 @@ Como critério de qualidade da segmentação, verificou-se que, quando o contras
 ![Tabela 1 - Transformações geométricas](../../experiments/pdi/results/tabela_geometricas.png)
 
 Analisando os limites obtidos na Tabela 1:
-- **Escala:** ambas as abordagens se mantiveram estáveis em toda a faixa testada (`0.50x` a `1.50x`), com pequena queda tradicional apenas em `1.50x` (Top-1 de 41,7%).
-- **Translação:** o limite prático da abordagem tradicional ocorreu em **10%** (Top-1 de 41,7%). Em `20%` e `30%`, parte da folha foi cortada pelas bordas da imagem, derrubando o acerto para **25,0%**.
-- **Rotação:** a abordagem tradicional manteve 50,0% de acerto em `15°` e `180°`, mas caiu fortemente em `45°` (33,3%) e `90°` (8,3%, similaridade 0,268). Isso confirma a hipótese H2: embora os Momentos de Hu sejam invariantes à rotação, o descritor de razão de aspecto (`largura/altura`) inverte seu valor quando a folha é girada em 90°.
-- **Espelhamento:** a similaridade cosseno tradicional caiu para 0,240 (horizontal) e 0,295 (vertical) porque o 7º Momento de Hu muda de sinal sob reflexão.
-- **Cisalhamento:** deformou a geometria da folha e reduziu a similaridade tradicional já no fator `0.1` (0,496), caindo para 0,318 em `0.4`.
-- **DINOv2:** manteve similaridade acima de 0,85 e acerto Top-1 entre **91,7% e 100,0%** em todas as transformações geométricas testadas.
+- **Referência (Original):** ambas as abordagens identificaram corretamente **100,0%** das imagens em Top-1 e Top-5.
+- **Escala:** ambas se mantiveram estáveis entre `0.50x` e `1.50x` (Tradicional entre **66,7% e 93,3%** em Top-1; DINOv2 entre **93,3% e 100,0%**).
+- **Translação:** o limite útil da abordagem tradicional ocorreu em **10%** (Top-1 de **73,3%** e Top-5 de **86,7%**). Em `20%` e `30%`, parte da folha foi cortada pelas bordas da imagem, derrubando a identificação tradicional para **20,0%** e **13,3%**. No DINOv2, o Top-1 caiu para **53,3%** em `30%` (Top-5 de **73,3%**).
+- **Rotação:** a abordagem tradicional manteve **100,0%** de identificação em `15°` e `180°`, mas caiu fortemente em `45°` (**26,7%**) e atingiu **0,0% em Top-1 (6,7% em Top-5)** em **`90°`** (similaridade 0,294). Isso confirma a hipótese H2: embora os Momentos de Hu sejam invariantes à rotação, o descritor de razão de aspecto (`largura/altura`) inverte seu valor quando a folha gira 90°. O DINOv2 manteve Top-1 entre **66,7% e 93,3%**.
+- **Espelhamento:** na abordagem tradicional, a identificação caiu para **0,0%** (similaridade 0,282) porque o 7º Momento de Hu muda de sinal sob reflexão. O DINOv2 manteve **100,0%** (horizontal) e **93,3% Top-1 / 100,0% Top-5** (vertical).
+- **Cisalhamento:** deformou a geometria da folha e reduziu o Top-1 tradicional de **46,7%** (`0.1`) para **20,0%** (`0.4`), enquanto o DINOv2 variou de **86,7%** (`0.1`) a **73,3%** (`0.4`).
 
 ### 4.3 Influência das Alterações de Brilho, Contraste e Textura
 
@@ -109,18 +109,20 @@ Analisando os limites obtidos na Tabela 1:
 
 ![Tabela 2 - Alterações de aparência](../../experiments/pdi/results/tabela_aparencia.png)
 
-Confirmando a hipótese H3, a abordagem tradicional apresentou forte degradação no aumento de brilho (`+30` caiu para 16,7% e `+60` para **8,3%**) e na redução de contraste (`0.50x` e `0.75x` caíram para **16,7%**). Nesses cenários, a folha fica mais próxima do tom claro do fundo, prejudicando a separação de Otsu e alterando o histograma HSV. Nos testes de textura, a abordagem tradicional tolerou borramento até `7×7` e ruído até `Sigma 25` (50,0%–58,3%), tendo seu limite ultrapassado em `Sigma 40` (25,0%). O DINOv2 manteve **100,0%** de acerto Top-1 em todas as variações de aparência.
+Confirmando a hipótese H3, a abordagem tradicional sofreu queda acentuada na identificação exata sob variações de **brilho** (caindo para **33,3%–40,0%** em `-60`/`-30` e para **26,7%–20,0%** em `+30`/`+60` no Top-1) e **contraste** (**40,0%–46,7%** no Top-1), pois essas alterações deslocam o limiar de Otsu e os valores do histograma HSV, fazendo com que folhas semelhantes se confundam no ranking. Nessas duas categorias, o DINOv2 manteve **100,0%** de identificação Top-1.
+
+Por outro lado, nos testes de **textura (borramento e ruído)**, a abordagem tradicional apresentou excelente estabilidade graças ao filtro Gaussiano `5×5` do pré-processamento e à predominância da silhueta segmentada: manteve **93,3% Top-1** até borramento `11×11` (contra **80,0%** do DINOv2) e **86,7% (`Sigma 25`) e 73,3% (`Sigma 40`)** no ruído (superando o DINOv2, que caiu para **73,3%** em `Sigma 25` e **53,3%** em `Sigma 40`, pois o ruído fino prejudica os *patches* locais da rede).
 
 ---
 
 ## 5. VANTAGENS, LIMITAÇÕES E SUGESTÕES DE MELHORIA
 
 - **Abordagem Tradicional:**
-  1. *Vantagens:* alta interpretabilidade (cada número do vetor representa forma, cor ou textura), execução rápida em CPU sem necessidade de modelos pesados e baixa dimensionalidade (35 valores).
-  2. *Limitações:* dependência direta da qualidade da segmentação (sensível a alto brilho, baixo contraste e ruído intenso) e perda de invariância em rotações de 90° e espelhamento devido à razão de aspecto e ao 7º Momento de Hu.
+  1. *Vantagens:* alta interpretabilidade (cada número do vetor representa forma, cor ou textura), execução rápida em CPU sem necessidade de modelos pesados, baixa dimensionalidade (35 valores) e maior resistência a borramento e ruído Gaussiano intenso devido à suavização na segmentação.
+  2. *Limitações:* sensibilidade a variações de brilho/contraste e perda de invariância em rotações de 90° e espelhamento devido à razão de aspecto e ao 7º Momento de Hu.
 - **Abordagem Profunda (DINOv2):**
-  1. *Vantagens:* robustez superior diante de todas as transformações geométricas e de aparência testadas, atingindo até 100,0% de acerto Top-1 sem necessidade de segmentação prévia.
-  2. *Limitações:* menor interpretabilidade (vetor de 384 dimensões aprendido automaticamente) e maior custo computacional em CPU quando comparada aos cálculos clássicos.
+  1. *Vantagens:* robustez superior em transformações geométricas (incluindo rotação de 90° e espelhamento) e variações de brilho/contraste, sem necessidade de segmentação prévia.
+  2. *Limitações:* menor interpretabilidade (vetor de 384 dimensões aprendido automaticamente), maior custo computacional em CPU e maior sensibilidade a ruído Gaussiano intenso (`Sigma 40`).
 - **Sugestões de melhoria:**
   1. Substituir a razão de aspecto do retângulo alinhado aos eixos pela razão de aspecto do retângulo rotacionado de área mínima (`minAreaRect`), tornando o descritor tradicional invariante à rotação de 90°.
   2. Aplicar equalização de histograma ou normalização de iluminação antes da limiarização de Otsu para reduzir a sensibilidade a variações de brilho e contraste.
@@ -130,7 +132,7 @@ Confirmando a hipótese H3, a abordagem tradicional apresentou forte degradaçã
 
 ## 6. CONCLUSÃO
 
-Os módulos de extração tradicional e profunda foram integrados com sucesso à arquitetura cliente-servidor do sistema, atendendo aos requisitos funcionais e não funcionais atribuídos ao Engenheiro de PDI. Os experimentos permitiram observar, de forma quantitativa e reproduzível, como a segmentação por Otsu e morfologia alimenta os descritores clássicos e quais são os limites práticos de cada transformação. Enquanto a abordagem tradicional se destacou pela leveza e transparência conceitual — mantendo bom desempenho em escala e variações moderadas de textura —, a abordagem profunda com DINOv2 demonstrou superioridade consistente na preservação da similaridade e da classe das folhas diante de distorções geométricas e de iluminação.
+Os módulos de extração tradicional e profunda foram integrados com sucesso à arquitetura cliente-servidor do sistema, atendendo aos requisitos funcionais e não funcionais atribuídos ao Engenheiro de PDI na tarefa de identificação de imagens. Os experimentos permitiram observar, de forma quantitativa e reproduzível, como a segmentação por Otsu e morfologia alimenta os descritores clássicos e quais são os limites práticos de cada transformação. Enquanto a abordagem tradicional se destacou pela leveza, transparência conceitual e resistência a borramento e ruído moderado, a abordagem profunda com DINOv2 demonstrou superioridade consistente na identificação diante de distorções geométricas e variações de iluminação.
 
 ---
 
