@@ -179,20 +179,80 @@ Após reinicialização completa do `AppContainer`, ambos os índices persistido
 
 ### 4.2 Qualidade da Identificação por `top_k`, Métrica e Cenário (Base *Swedish Leaf*)
 
-> **[A PREENCHER APÓS EXECUÇÃO DE `experiments/ir/run_ir_experiments.py` SOBRE A COLEÇÃO DE 450 IMAGENS EM `data/catalog.db`]**
-> - Inserir **Tabela 1** a partir de `experiments/ir/results/resultados_qualidade_topk.csv` (`Recall@1`, `Recall@5`, `Recall@10`, `Recall@20` e `MRR` — Tradicional vs. DINOv2, Cosseno vs. L2).
-> - Inserir **Figura 2** (`experiments/ir/results/grafico_qualidade_identificacao.png`) e **Figura 3** (`experiments/ir/results/grafico_desempenho_cenarios.png` + `resultados_por_cenario.csv`), discutindo as hipóteses **H1** e **H2**.
+Os experimentos foram executados em ambiente controlado (`Python 3.12.10`, `faiss-cpu 1.16.1`, `Windows 11`), avaliando **180 consultas externas de identificação** (30 instâncias de referência × 6 cenários realistas) sobre a coleção indexada de **450 imagens únicas**.
+
+![Qualidade da Identificação — Recall@K e MRR](../../experiments/ir/results/grafico_qualidade_identificacao.png)
+
+**Tabela 1 — Qualidade global de identificação (`Recall@K` e `MRR`) e latência de busca no índice exato (`Flat`)**
+
+| Abordagem | Dimensão | Métrica FAISS | Recall@1 (%) | Recall@5 (%) | Recall@10 (%) | Recall@20 (%) | MRR | Busca Média (ms) | p50 (ms) | p95 (ms) |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Tradicional | 35D | Cosseno (`IndexFlatIP`) | 75,56% | 81,67% | 83,89% | 87,22% | 0,7849 | 0,0331 | 0,0287 | 0,0439 |
+| Tradicional | 35D | Euclidiana (`IndexFlatL2`) | 75,56% | 81,67% | 83,89% | 87,22% | 0,7849 | 0,0271 | 0,0266 | 0,0290 |
+| Profunda (DINOv2) | 384D | Cosseno (`IndexFlatIP`) | **89,44%** | **97,78%** | **99,44%** | **100,00%** | **0,9287** | 0,0459 | 0,0441 | 0,0574 |
+| Profunda (DINOv2) | 384D | Euclidiana (`IndexFlatL2`) | **89,44%** | **97,78%** | **99,44%** | **100,00%** | **0,9287** | 0,0448 | 0,0438 | 0,0473 |
+
+Os resultados da Tabela 1 e da Figura 2 confirmam integralmente as hipóteses **H1** e **H2**:
+- **Superioridade global do DINOv2 (H1):** a representação profunda superou a tradicional em todos os cortes, com ganho de **+13,88 pontos percentuais** em `Recall@1` (89,44% vs. 75,56%), **+16,11 p.p.** em `Recall@5` (97,78% vs. 81,67%) e **+0,1438** em `MRR` (0,9287 vs. 0,7849), atingindo **100,00% de identificação até o Top-20** (contra 87,22% da tradicional).
+- **Equivalência exata entre Cosseno e Euclidiana L2 (H2):** como ambas as abordagens produzem vetores unitários ($\|u\|_2 = \|v\|_2 = 1$), `IndexFlatIP` e `IndexFlatL2` obtiveram resultados **numericamente idênticos** em `Recall@1`, `Recall@5`, `Recall@10`, `Recall@20` e `MRR` até a quarta casa decimal, validando empiricamente a relação $\|u - v\|_2^2 = 2 - 2\langle u, v\rangle$.
+
+![Desempenho por Cenário de Consulta Externa](../../experiments/ir/results/grafico_desempenho_cenarios.png)
+
+**Tabela 2 — `Recall@K` e `MRR` discriminados por cenário de consulta externa (`FAISS IndexFlatIP — Cosseno`)**
+
+| Cenário de Consulta (30 consultas/cenário) | Trad. R@1 | Trad. R@5 | Trad. R@10 | Trad. MRR | DINOv2 R@1 | DINOv2 R@5 | DINOv2 R@10 | DINOv2 MRR |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Recompressão JPEG (`jpeg_q75`) | 100,00% | 100,00% | 100,00% | 1,0000 | 100,00% | 100,00% | 100,00% | 1,0000 |
+| Escala moderada (`escala_0.80x`) | 86,67% | 86,67% | 86,67% | 0,8667 | **100,00%** | **100,00%** | **100,00%** | **1,0000** |
+| Rotação moderada (`rotacao_20deg`) | **93,33%** | 93,33% | 93,33% | **0,9333** | 76,67% | **96,67%** | **100,00%** | 0,8448 |
+| Iluminação e contraste (`brilho_+25_contraste_0.85`) | 40,00% | 56,67% | 63,33% | 0,4908 | **100,00%** | **100,00%** | **100,00%** | **1,0000** |
+| Borramento + ruído (`gauss3_ruido15`) | **86,67%** | 93,33% | 93,33% | **0,9000** | 76,67% | **96,67%** | **96,67%** | 0,8438 |
+| Combinado (`12°, 0.9x, +15, σ=8`) | 46,67% | 60,00% | 66,67% | 0,5184 | **83,33%** | **93,33%** | **100,00%** | **0,8835** |
+
+A análise estratificada por cenário (Tabela 2 e Figura 3) revela nuances importantes que complementam diretamente o relatório de PDI:
+- **Forte vulnerabilidade fotométrica da abordagem tradicional:** em `brilho_+25_contraste_0.85`, a tradicional caiu para `Recall@1 = 40,00%` (`MRR = 0,4908`), e no cenário `combinado` caiu para `46,67%` (`MRR = 0,5184`), enquanto o DINOv2 manteve **100,00%** sob variação de brilho/contraste e **83,33% em Top-1 / 100,00% em Top-10** no combinado.
+- **Vantagem pontual da tradicional em Top-1 sob rotação leve e ruído:** em `rotacao_20deg` (`93,33%` vs. `76,67%` em `Recall@1`) e `gauss3_ruido15` (`86,67%` vs. `76,67%`), a tradicional superou o DINOv2 na primeira posição porque os Momentos de Hu são invariantes a rotações moderadas e o filtro Gaussiano 5×5 + morfologia absorve ruído fino; contudo, já em `Recall@5` o DINOv2 ultrapassa a tradicional em ambos os cenários (`96,67%` vs. `93,33%`), recuperando quase todas as instâncias no topo do ranking.
 
 ### 4.3 Trade-off Qualidade × Velocidade entre Estruturas FAISS (`Flat`, `IVFFlat`, `HNSW`)
 
-> **[A PREENCHER APÓS EXECUÇÃO DE `experiments/ir/run_ir_experiments.py`]**
-> - Inserir **Tabela 2** a partir de `experiments/ir/results/resultados_indices_faiss.csv` (`Recall@1`, `Recall@5`, `Recall@10`, `MRR`, `ann_fidelity_at_10`, `build_ms`, `search_mean_ms`, `p50`, `p95`, `disk_size_kb`).
-> - Inserir **Figura 4** (`experiments/ir/results/grafico_indices_tradeoff.png`) e discutir a hipótese **H3**.
+![Trade-off Qualidade (MRR) vs. Latência por Estrutura FAISS](../../experiments/ir/results/grafico_indices_tradeoff.png)
+
+**Tabela 3 — Comparativo de estruturas e parâmetros FAISS (Tradicional 35D e DINOv2 384D)**
+
+| Abordagem | Configuração FAISS | Construção (ms) | Disco (KB) | Busca Média (ms) | p95 (ms) | Fidelidade@10 | Recall@1 | Recall@5 | MRR |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Tradicional | `FlatIP (Cos)` | **0,07** | **81,57** | 0,0343 | 0,0605 | **100,00%** | 75,56% | 81,67% | 0,7849 |
+| Tradicional | `FlatL2 (L2)` | **0,05** | **81,57** | **0,0297** | 0,0558 | **100,00%** | 75,56% | 81,67% | 0,7849 |
+| Tradicional | `IVF (nlist=16, np=1)` | 2,08 | 87,50 | 0,0335 | 0,0642 | 86,67% | 76,11% | 83,33% | 0,7949 |
+| Tradicional | `IVF (nlist=16, np=4)` | 0,72 | 87,50 | 0,0321 | 0,0447 | 99,78% | 75,56% | 81,67% | 0,7849 |
+| Tradicional | `IVF (nlist=16, np=8)` | 0,96 | 87,50 | 0,0338 | 0,0534 | 100,00% | 75,56% | 81,67% | 0,7849 |
+| Tradicional | `HNSW (M=16, ef=4)` | 5,74 | 144,80 | 0,0367 | 0,0516 | 91,78% | 75,56% | 81,67% | 0,7830 |
+| Tradicional | `HNSW (M=16, ef=16)` | 5,42 | 144,80 | 0,0350 | 0,0466 | 100,00% | 75,56% | 81,67% | 0,7849 |
+| Tradicional | `HNSW (M=16, ef=64)` | 5,21 | 144,80 | 0,0432 | 0,0580 | 100,00% | 75,56% | 81,67% | 0,7849 |
+| DINOv2 | `FlatIP (Cos)` | **0,30** | **695,04** | 0,0459 | 0,0554 | **100,00%** | **89,44%** | **97,78%** | **0,9287** |
+| DINOv2 | `FlatL2 (L2)` | **0,17** | **695,04** | 0,0458 | 0,0527 | **100,00%** | **89,44%** | **97,78%** | **0,9287** |
+| DINOv2 | `IVF (nlist=16, np=1)` | 15,43 | 722,78 | 0,0397 | 0,0505 | 94,28% | 88,89% | 96,67% | 0,9209 |
+| DINOv2 | `IVF (nlist=16, np=2)` | 2,48 | 722,78 | 0,0400 | 0,0594 | 99,67% | 89,44% | 97,78% | 0,9287 |
+| DINOv2 | `IVF (nlist=16, np=8)` | 2,47 | 722,78 | 0,0435 | 0,0647 | 100,00% | 89,44% | 97,78% | 0,9287 |
+| DINOv2 | `IVF (nlist=16, np=16)` | 2,53 | 722,78 | 0,0543 | 0,0755 | 100,00% | 89,44% | 97,78% | 0,9287 |
+| DINOv2 | `HNSW (M=16, ef=4)` | 9,22 | 758,27 | **0,0370** | 0,0499 | 92,22% | 86,11% | 94,44% | 0,8956 |
+| DINOv2 | `HNSW (M=16, ef=8)` | 9,30 | 758,27 | 0,0372 | 0,0502 | 98,78% | 89,44% | 97,78% | 0,9287 |
+| DINOv2 | `HNSW (M=16, ef=32)` | 9,43 | 758,27 | 0,0415 | 0,0450 | 100,00% | 89,44% | 97,78% | 0,9287 |
+| DINOv2 | `HNSW (M=16, ef=64)` | 9,55 | 758,27 | 0,0526 | 0,0662 | 100,00% | 89,44% | 97,78% | 0,9287 |
+
+Os dados da Tabela 3 e da Figura 4 confirmam a hipótese **H3**:
+- **Perda de qualidade em parâmetros aproximados restritivos (DINOv2):** em `HNSW efSearch=4`, a fidelidade ao índice exato caiu para **92,22%**, reduzindo `Recall@1` de 89,44% para **86,11%**, `Recall@5` de 97,78% para **94,44%** e `MRR` de 0,9287 para **0,8956** (com ganho marginal de apenas `0,009 ms` frente ao `FlatIP`). De modo similar, `IVF nprobe=1` reduziu a fidelidade para **94,28%** e o `MRR` para **0,9209**. A partir de `nprobe ≥ 8` ou `efSearch ≥ 32`, a fidelidade volta a **100,00%**, mas com maior custo de construção (até 15,4 ms no IVF e 9,6 ms no HNSW) e maior uso de disco (723–758 KB vs. 695 KB no `FlatIP`).
+- **Efeito particular no `IVF nprobe=1` tradicional:** a fidelidade caiu para **86,67%** (perda de 13,3% dos vizinhos reais do índice exato), mas o `MRR` oscilou levemente para `0,7949` porque, ao visitar apenas 1 célula de Voronoi, alguns falsos positivos concentrados em células vizinhas deixaram de competir no topo — efeito estatístico isolado que não compensa a perda estrutural de revocação.
+- **Justificativa da configuração de produção:** em $N = 450$, `IndexFlatIP` reúne o menor tempo de construção (`0,07 ms` / `0,30 ms`), menor tamanho em disco (`81,6 KB` / `695,0 KB`), **100% de fidelidade** e busca sub-milissegundo (`0,034 ms` / `0,046 ms`).
 
 ### 4.4 Diagnóstico de Erros (Falsos Positivos e Falsos Negativos)
 
-> **[A PREENCHER APÓS EXECUÇÃO DE `experiments/ir/run_ir_experiments.py`]**
-> - Analisar os casos de **falsos negativos** (instâncias-alvo ausentes do Top-1/Top-5/Top-10) e **falsos positivos** (imagens incorretas que superaram o *score* da imagem verdadeira no topo do ranking) registrados em `experiments/ir/results/analise_erros_ir.json` (hipótese **H4**).
+A inspeção detalhada de `experiments/ir/results/analise_erros_ir.json` confirma a hipótese **H4** e evidencia causas distintas de falha entre as duas abordagens:
+
+- **Abordagem Tradicional (35D):** apresentou **44 falhas no Top-1** (24,4% das 180 consultas), **33 falsos negativos fora do Top-5**, **29 fora do Top-10** e **23 fora do Top-20** (`Recall@20 = 87,22%`). As falhas no Top-1 concentraram-se em **`brilho_+25_contraste_0.85` (18 falhas)** e **`combinado` (16 falhas)**, seguidas por `escala_0.80x` (4), `gauss3_ruido15` (4) e `rotacao_20deg` (2).
+  - *Padrão dos falsos positivos:* nos piores casos (como as imagens `210f5470-...jpg` e `5dded37f-...jpg` sob alteração de brilho/contraste e `00041167-...jpg` no cenário combinado), a instância-alvo desapareceu do Top-20 (`target_rank = null`), enquanto outras folhas distintas ocuparam o Top-5 com *scores* de cosseno artificialmente elevados (**0,9984 a 0,9997**). Isso ocorre porque o aumento de brilho/redução de contraste desloca o limiar de Otsu e o histograma HSV, colapsando diferentes folhas para regiões muito próximas no espaço de 35 dimensões.
+- **Abordagem Profunda — DINOv2 (384D):** registrou apenas **19 falhas no Top-1** (10,6%), caindo drasticamente para **4 falsos negativos fora do Top-5**, **apenas 1 fora do Top-10** e **0 fora do Top-20** (`Recall@20 = 100,00%`). Não houve **nenhum erro** em `jpeg_q75`, `escala_0.80x` ou `brilho_+25_contraste_0.85`. As 19 falhas no Top-1 dividiram-se entre **`gauss3_ruido15` (7)**, **`rotacao_20deg` (7)** e **`combinado` (5)**.
+  - *Padrão dos falsos positivos:* mesmo nos piores casos do DINOv2, a instância correta permaneceu próxima ao topo e com margem de *score* muito estreita frente aos falsos positivos. O pior caso absoluto ocorreu com `d1772d2c-...jpg` sob `gauss3_ruido15` (recuperada na posição **#16**, `score = 0,9018`, atrás do falso positivo #1 `e3255cd5-...jpg` com `score = 0,9210` — diferença de apenas `0,0192`); no cenário `combinado`, o pior caso (`7b8c6019-...jpg`) apareceu na posição **#9** (`score = 0,8778` vs. `0,9033` no #1). Isso demonstra que, ao contrário do colapso severo observado no espaço de 35D, o espaço de 384D do DINOv2 preserva a vizinhança semântica da folha mesmo sob degradação.
 
 ---
 
@@ -216,7 +276,9 @@ Após reinicialização completa do `AppContainer`, ambos os índices persistido
 
 ## 6. CONCLUSÃO
 
-O módulo de indexação e recuperação vetorial baseado em FAISS (`FaissVectorIndex`) foi projetado, implementado e integrado à arquitetura cliente-servidor do sistema CBIR, atendendo aos requisitos `RF05`, `RF06`, `RN02` e `RN06` na tarefa de identificação de imagens. A definição formal de métricas de similaridade, persistência com mapeamento de identificadores, suporte a múltiplas estruturas de índice e avaliação focada em `Recall@K` e `MRR` possibilita tanto a operação completa da aplicação web quanto a condução rigorosa e reproduzível de experimentos comparativos entre as abordagens tradicional e profunda. `[Conclusão numérica final a ser completada após a execução da bateria experimental sobre a coleção de 450 imagens.]`
+O módulo de indexação e recuperação vetorial baseado em FAISS (`FaissVectorIndex`) foi projetado, implementado, testado (22/22 testes automatizados aprovados) e integrado à arquitetura cliente-servidor do sistema CBIR, atendendo integralmente aos requisitos `RF05`, `RF06`, `RN02` e `RN06` na tarefa de identificação de imagens.
+
+Os experimentos reproduzíveis executados sobre a coleção de 450 imagens únicas e 180 consultas externas demonstraram quantitativamente que: (1) a abordagem profunda com DINOv2 (384D) superou a abordagem tradicional (35D) em todas as métricas globais (`Recall@1` de **89,44%** vs. **75,56%**, `Recall@5` de **97,78%** vs. **81,67%**, `Recall@20` de **100,00%** vs. **87,22%** e `MRR` de **0,9287** vs. **0,7849**), embora a abordagem tradicional tenha mantido vantagem pontual em Top-1 sob rotação leve (20°) e ruído/borramento moderado; (2) para vetores L2-normalizados, `IndexFlatIP` (Cosseno) e `IndexFlatL2` (Euclidiana) produzem rankings matematicamente equivalentes; e (3) no porte da coleção avaliada ($N = 450$), o índice exato `IndexFlatIP` constitui a melhor escolha para produção, combinando **100% de fidelidade**, menor uso de disco (`81,6 KB` / `695,0 KB`), construção instantânea e latência média de busca abaixo de **0,05 ms**, evitando os falsos negativos observados em configurações restritivas de `IndexIVFFlat` e `IndexHNSWFlat`.
 
 ---
 
