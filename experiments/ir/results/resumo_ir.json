@@ -1,0 +1,1955 @@
+{
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "faiss_version": "1.16.1",
+    "collection_size": 450,
+    "num_reference_instances": 30,
+    "num_external_queries": 180,
+    "metrics": [
+      "Recall@K",
+      "MRR"
+    ],
+    "repeats_timing": 30
+  },
+  "quality_by_topk": [
+    {
+      "approach": "traditional",
+      "dimension": 35,
+      "metric": "cosine",
+      "index_type": "flat",
+      "top_k": 1,
+      "recall_at_k": 0.7556,
+      "mrr": 0.7849,
+      "search_mean_ms": 0.0331,
+      "search_p50_ms": 0.0287,
+      "search_p95_ms": 0.0439
+    },
+    {
+      "approach": "traditional",
+      "dimension": 35,
+      "metric": "cosine",
+      "index_type": "flat",
+      "top_k": 5,
+      "recall_at_k": 0.8167,
+      "mrr": 0.7849,
+      "search_mean_ms": 0.0331,
+      "search_p50_ms": 0.0287,
+      "search_p95_ms": 0.0439
+    },
+    {
+      "approach": "traditional",
+      "dimension": 35,
+      "metric": "cosine",
+      "index_type": "flat",
+      "top_k": 10,
+      "recall_at_k": 0.8389,
+      "mrr": 0.7849,
+      "search_mean_ms": 0.0331,
+      "search_p50_ms": 0.0287,
+      "search_p95_ms": 0.0439
+    },
+    {
+      "approach": "traditional",
+      "dimension": 35,
+      "metric": "cosine",
+      "index_type": "flat",
+      "top_k": 20,
+      "recall_at_k": 0.8722,
+      "mrr": 0.7849,
+      "search_mean_ms": 0.0331,
+      "search_p50_ms": 0.0287,
+      "search_p95_ms": 0.0439
+    },
+    {
+      "approach": "traditional",
+      "dimension": 35,
+      "metric": "l2",
+      "index_type": "flat",
+      "top_k": 1,
+      "recall_at_k": 0.7556,
+      "mrr": 0.7849,
+      "search_mean_ms": 0.0271,
+      "search_p50_ms": 0.0266,
+      "search_p95_ms": 0.029
+    },
+    {
+      "approach": "traditional",
+      "dimension": 35,
+      "metric": "l2",
+      "index_type": "flat",
+      "top_k": 5,
+      "recall_at_k": 0.8167,
+      "mrr": 0.7849,
+      "search_mean_ms": 0.0271,
+      "search_p50_ms": 0.0266,
+      "search_p95_ms": 0.029
+    },
+    {
+      "approach": "traditional",
+      "dimension": 35,
+      "metric": "l2",
+      "index_type": "flat",
+      "top_k": 10,
+      "recall_at_k": 0.8389,
+      "mrr": 0.7849,
+      "search_mean_ms": 0.0271,
+      "search_p50_ms": 0.0266,
+      "search_p95_ms": 0.029
+    },
+    {
+      "approach": "traditional",
+      "dimension": 35,
+      "metric": "l2",
+      "index_type": "flat",
+      "top_k": 20,
+      "recall_at_k": 0.8722,
+      "mrr": 0.7849,
+      "search_mean_ms": 0.0271,
+      "search_p50_ms": 0.0266,
+      "search_p95_ms": 0.029
+    },
+    {
+      "approach": "deep",
+      "dimension": 384,
+      "metric": "cosine",
+      "index_type": "flat",
+      "top_k": 1,
+      "recall_at_k": 0.8944,
+      "mrr": 0.9287,
+      "search_mean_ms": 0.0459,
+      "search_p50_ms": 0.0441,
+      "search_p95_ms": 0.0574
+    },
+    {
+      "approach": "deep",
+      "dimension": 384,
+      "metric": "cosine",
+      "index_type": "flat",
+      "top_k": 5,
+      "recall_at_k": 0.9778,
+      "mrr": 0.9287,
+      "search_mean_ms": 0.0459,
+      "search_p50_ms": 0.0441,
+      "search_p95_ms": 0.0574
+    },
+    {
+      "approach": "deep",
+      "dimension": 384,
+      "metric": "cosine",
+      "index_type": "flat",
+      "top_k": 10,
+      "recall_at_k": 0.9944,
+      "mrr": 0.9287,
+      "search_mean_ms": 0.0459,
+      "search_p50_ms": 0.0441,
+      "search_p95_ms": 0.0574
+    },
+    {
+      "approach": "deep",
+      "dimension": 384,
+      "metric": "cosine",
+      "index_type": "flat",
+      "top_k": 20,
+      "recall_at_k": 1.0,
+      "mrr": 0.9287,
+      "search_mean_ms": 0.0459,
+      "search_p50_ms": 0.0441,
+      "search_p95_ms": 0.0574
+    },
+    {
+      "approach": "deep",
+      "dimension": 384,
+      "metric": "l2",
+      "index_type": "flat",
+      "top_k": 1,
+      "recall_at_k": 0.8944,
+      "mrr": 0.9287,
+      "search_mean_ms": 0.0448,
+      "search_p50_ms": 0.0438,
+      "search_p95_ms": 0.0473
+    },
+    {
+      "approach": "deep",
+      "dimension": 384,
+      "metric": "l2",
+      "index_type": "flat",
+      "top_k": 5,
+      "recall_at_k": 0.9778,
+      "mrr": 0.9287,
+      "search_mean_ms": 0.0448,
+      "search_p50_ms": 0.0438,
+      "search_p95_ms": 0.0473
+    },
+    {
+      "approach": "deep",
+      "dimension": 384,
+      "metric": "l2",
+      "index_type": "flat",
+      "top_k": 10,
+      "recall_at_k": 0.9944,
+      "mrr": 0.9287,
+      "search_mean_ms": 0.0448,
+      "search_p50_ms": 0.0438,
+      "search_p95_ms": 0.0473
+    },
+    {
+      "approach": "deep",
+      "dimension": 384,
+      "metric": "l2",
+      "index_type": "flat",
+      "top_k": 20,
+      "recall_at_k": 1.0,
+      "mrr": 0.9287,
+      "search_mean_ms": 0.0448,
+      "search_p50_ms": 0.0438,
+      "search_p95_ms": 0.0473
+    }
+  ],
+  "quality_by_scenario": [
+    {
+      "approach": "traditional",
+      "scenario": "jpeg_q75",
+      "scenario_label": "Recompressão JPEG (q=75)",
+      "num_queries": 30,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_20": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "approach": "traditional",
+      "scenario": "escala_0.80x",
+      "scenario_label": "Escala moderada (0.80x)",
+      "num_queries": 30,
+      "recall_at_1": 0.8667,
+      "recall_at_5": 0.8667,
+      "recall_at_10": 0.8667,
+      "recall_at_20": 0.8667,
+      "mrr": 0.8667
+    },
+    {
+      "approach": "traditional",
+      "scenario": "rotacao_20deg",
+      "scenario_label": "Rotação moderada (20°)",
+      "num_queries": 30,
+      "recall_at_1": 0.9333,
+      "recall_at_5": 0.9333,
+      "recall_at_10": 0.9333,
+      "recall_at_20": 0.9333,
+      "mrr": 0.9333
+    },
+    {
+      "approach": "traditional",
+      "scenario": "brilho_+25_contraste_0.85",
+      "scenario_label": "Iluminação (+25) e contraste (0.85x)",
+      "num_queries": 30,
+      "recall_at_1": 0.4,
+      "recall_at_5": 0.5667,
+      "recall_at_10": 0.6333,
+      "recall_at_20": 0.8,
+      "mrr": 0.4908
+    },
+    {
+      "approach": "traditional",
+      "scenario": "gauss3_ruido15",
+      "scenario_label": "Borramento (3x3) + ruído (σ=15)",
+      "num_queries": 30,
+      "recall_at_1": 0.8667,
+      "recall_at_5": 0.9333,
+      "recall_at_10": 0.9333,
+      "recall_at_20": 0.9333,
+      "mrr": 0.9
+    },
+    {
+      "approach": "traditional",
+      "scenario": "combinado",
+      "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+      "num_queries": 30,
+      "recall_at_1": 0.4667,
+      "recall_at_5": 0.6,
+      "recall_at_10": 0.6667,
+      "recall_at_20": 0.7,
+      "mrr": 0.5184
+    },
+    {
+      "approach": "deep",
+      "scenario": "jpeg_q75",
+      "scenario_label": "Recompressão JPEG (q=75)",
+      "num_queries": 30,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_20": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "approach": "deep",
+      "scenario": "escala_0.80x",
+      "scenario_label": "Escala moderada (0.80x)",
+      "num_queries": 30,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_20": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "approach": "deep",
+      "scenario": "rotacao_20deg",
+      "scenario_label": "Rotação moderada (20°)",
+      "num_queries": 30,
+      "recall_at_1": 0.7667,
+      "recall_at_5": 0.9667,
+      "recall_at_10": 1.0,
+      "recall_at_20": 1.0,
+      "mrr": 0.8448
+    },
+    {
+      "approach": "deep",
+      "scenario": "brilho_+25_contraste_0.85",
+      "scenario_label": "Iluminação (+25) e contraste (0.85x)",
+      "num_queries": 30,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "recall_at_20": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "approach": "deep",
+      "scenario": "gauss3_ruido15",
+      "scenario_label": "Borramento (3x3) + ruído (σ=15)",
+      "num_queries": 30,
+      "recall_at_1": 0.7667,
+      "recall_at_5": 0.9667,
+      "recall_at_10": 0.9667,
+      "recall_at_20": 1.0,
+      "mrr": 0.8438
+    },
+    {
+      "approach": "deep",
+      "scenario": "combinado",
+      "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+      "num_queries": 30,
+      "recall_at_1": 0.8333,
+      "recall_at_5": 0.9333,
+      "recall_at_10": 1.0,
+      "recall_at_20": 1.0,
+      "mrr": 0.8835
+    }
+  ],
+  "faiss_index_comparison": [
+    {
+      "approach": "traditional",
+      "config_label": "FlatIP (Cos)",
+      "index_type": "flat",
+      "metric": "cosine",
+      "params": "{}",
+      "build_ms": 0.0654,
+      "disk_size_kb": 81.57,
+      "search_mean_ms": 0.0343,
+      "search_p50_ms": 0.0289,
+      "search_p95_ms": 0.0605,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "traditional",
+      "config_label": "FlatL2 (L2)",
+      "index_type": "flat",
+      "metric": "l2",
+      "params": "{}",
+      "build_ms": 0.0513,
+      "disk_size_kb": 81.57,
+      "search_mean_ms": 0.0297,
+      "search_p50_ms": 0.0268,
+      "search_p95_ms": 0.0558,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "traditional",
+      "config_label": "IVF np=1",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 1}",
+      "build_ms": 2.0801,
+      "disk_size_kb": 87.5,
+      "search_mean_ms": 0.0335,
+      "search_p50_ms": 0.0291,
+      "search_p95_ms": 0.0642,
+      "ann_fidelity_at_10": 0.8667,
+      "recall_at_1": 0.7611,
+      "recall_at_5": 0.8333,
+      "recall_at_10": 0.8667,
+      "mrr": 0.7949
+    },
+    {
+      "approach": "traditional",
+      "config_label": "IVF np=2",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 2}",
+      "build_ms": 0.9624,
+      "disk_size_kb": 87.5,
+      "search_mean_ms": 0.0332,
+      "search_p50_ms": 0.0298,
+      "search_p95_ms": 0.0448,
+      "ann_fidelity_at_10": 0.9778,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "traditional",
+      "config_label": "IVF np=4",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 4}",
+      "build_ms": 0.7183,
+      "disk_size_kb": 87.5,
+      "search_mean_ms": 0.0321,
+      "search_p50_ms": 0.0299,
+      "search_p95_ms": 0.0447,
+      "ann_fidelity_at_10": 0.9978,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "traditional",
+      "config_label": "IVF np=8",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 8}",
+      "build_ms": 0.9555,
+      "disk_size_kb": 87.5,
+      "search_mean_ms": 0.0338,
+      "search_p50_ms": 0.0305,
+      "search_p95_ms": 0.0534,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "traditional",
+      "config_label": "IVF np=16",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 16}",
+      "build_ms": 0.9085,
+      "disk_size_kb": 87.5,
+      "search_mean_ms": 0.0354,
+      "search_p50_ms": 0.0327,
+      "search_p95_ms": 0.0503,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "traditional",
+      "config_label": "HNSW ef=4",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 4, \"hnsw_m\": 16}",
+      "build_ms": 5.7418,
+      "disk_size_kb": 144.8,
+      "search_mean_ms": 0.0367,
+      "search_p50_ms": 0.0312,
+      "search_p95_ms": 0.0516,
+      "ann_fidelity_at_10": 0.9178,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8444,
+      "mrr": 0.783
+    },
+    {
+      "approach": "traditional",
+      "config_label": "HNSW ef=8",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 8, \"hnsw_m\": 16}",
+      "build_ms": 5.4425,
+      "disk_size_kb": 144.8,
+      "search_mean_ms": 0.0334,
+      "search_p50_ms": 0.0309,
+      "search_p95_ms": 0.0524,
+      "ann_fidelity_at_10": 0.9844,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8444,
+      "mrr": 0.7853
+    },
+    {
+      "approach": "traditional",
+      "config_label": "HNSW ef=16",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 16, \"hnsw_m\": 16}",
+      "build_ms": 5.4165,
+      "disk_size_kb": 144.8,
+      "search_mean_ms": 0.035,
+      "search_p50_ms": 0.0326,
+      "search_p95_ms": 0.0466,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "traditional",
+      "config_label": "HNSW ef=32",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 32, \"hnsw_m\": 16}",
+      "build_ms": 5.5054,
+      "disk_size_kb": 144.8,
+      "search_mean_ms": 0.0379,
+      "search_p50_ms": 0.0349,
+      "search_p95_ms": 0.0681,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "traditional",
+      "config_label": "HNSW ef=64",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 64, \"hnsw_m\": 16}",
+      "build_ms": 5.2057,
+      "disk_size_kb": 144.8,
+      "search_mean_ms": 0.0432,
+      "search_p50_ms": 0.0422,
+      "search_p95_ms": 0.058,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.7556,
+      "recall_at_5": 0.8167,
+      "recall_at_10": 0.8389,
+      "mrr": 0.7849
+    },
+    {
+      "approach": "deep",
+      "config_label": "FlatIP (Cos)",
+      "index_type": "flat",
+      "metric": "cosine",
+      "params": "{}",
+      "build_ms": 0.2976,
+      "disk_size_kb": 695.04,
+      "search_mean_ms": 0.0459,
+      "search_p50_ms": 0.044,
+      "search_p95_ms": 0.0554,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "FlatL2 (L2)",
+      "index_type": "flat",
+      "metric": "l2",
+      "params": "{}",
+      "build_ms": 0.1682,
+      "disk_size_kb": 695.04,
+      "search_mean_ms": 0.0458,
+      "search_p50_ms": 0.0441,
+      "search_p95_ms": 0.0527,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "IVF np=1",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 1}",
+      "build_ms": 15.4275,
+      "disk_size_kb": 722.78,
+      "search_mean_ms": 0.0397,
+      "search_p50_ms": 0.0338,
+      "search_p95_ms": 0.0505,
+      "ann_fidelity_at_10": 0.9428,
+      "recall_at_1": 0.8889,
+      "recall_at_5": 0.9667,
+      "recall_at_10": 0.9833,
+      "mrr": 0.9209
+    },
+    {
+      "approach": "deep",
+      "config_label": "IVF np=2",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 2}",
+      "build_ms": 2.4835,
+      "disk_size_kb": 722.78,
+      "search_mean_ms": 0.04,
+      "search_p50_ms": 0.035,
+      "search_p95_ms": 0.0594,
+      "ann_fidelity_at_10": 0.9967,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "IVF np=4",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 4}",
+      "build_ms": 2.5772,
+      "disk_size_kb": 722.78,
+      "search_mean_ms": 0.0423,
+      "search_p50_ms": 0.0376,
+      "search_p95_ms": 0.0598,
+      "ann_fidelity_at_10": 0.9994,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "IVF np=8",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 8}",
+      "build_ms": 2.465,
+      "disk_size_kb": 722.78,
+      "search_mean_ms": 0.0435,
+      "search_p50_ms": 0.0413,
+      "search_p95_ms": 0.0647,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "IVF np=16",
+      "index_type": "ivf_flat",
+      "metric": "cosine",
+      "params": "{\"nlist\": 16, \"nprobe\": 16}",
+      "build_ms": 2.5311,
+      "disk_size_kb": 722.78,
+      "search_mean_ms": 0.0543,
+      "search_p50_ms": 0.0503,
+      "search_p95_ms": 0.0755,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "HNSW ef=4",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 4, \"hnsw_m\": 16}",
+      "build_ms": 9.218,
+      "disk_size_kb": 758.27,
+      "search_mean_ms": 0.037,
+      "search_p50_ms": 0.0345,
+      "search_p95_ms": 0.0499,
+      "ann_fidelity_at_10": 0.9222,
+      "recall_at_1": 0.8611,
+      "recall_at_5": 0.9444,
+      "recall_at_10": 0.9667,
+      "mrr": 0.8956
+    },
+    {
+      "approach": "deep",
+      "config_label": "HNSW ef=8",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 8, \"hnsw_m\": 16}",
+      "build_ms": 9.2953,
+      "disk_size_kb": 758.27,
+      "search_mean_ms": 0.0372,
+      "search_p50_ms": 0.035,
+      "search_p95_ms": 0.0502,
+      "ann_fidelity_at_10": 0.9878,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "HNSW ef=16",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 16, \"hnsw_m\": 16}",
+      "build_ms": 9.6451,
+      "disk_size_kb": 758.27,
+      "search_mean_ms": 0.0385,
+      "search_p50_ms": 0.0365,
+      "search_p95_ms": 0.0525,
+      "ann_fidelity_at_10": 0.9994,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "HNSW ef=32",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 32, \"hnsw_m\": 16}",
+      "build_ms": 9.4293,
+      "disk_size_kb": 758.27,
+      "search_mean_ms": 0.0415,
+      "search_p50_ms": 0.0407,
+      "search_p95_ms": 0.045,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    },
+    {
+      "approach": "deep",
+      "config_label": "HNSW ef=64",
+      "index_type": "hnsw",
+      "metric": "cosine",
+      "params": "{\"ef_construction\": 40, \"ef_search\": 64, \"hnsw_m\": 16}",
+      "build_ms": 9.5535,
+      "disk_size_kb": 758.27,
+      "search_mean_ms": 0.0526,
+      "search_p50_ms": 0.0512,
+      "search_p95_ms": 0.0662,
+      "ann_fidelity_at_10": 1.0,
+      "recall_at_1": 0.8944,
+      "recall_at_5": 0.9778,
+      "recall_at_10": 0.9944,
+      "mrr": 0.9287
+    }
+  ],
+  "error_analysis": {
+    "traditional": {
+      "approach": "traditional",
+      "total_queries": 180,
+      "misses_top1": 44,
+      "misses_top5": 33,
+      "misses_top10": 29,
+      "misses_top1_by_scenario": {
+        "brilho_+25_contraste_0.85": 18,
+        "combinado": 16,
+        "escala_0.80x": 4,
+        "gauss3_ruido15": 4,
+        "rotacao_20deg": 2
+      },
+      "worst_cases": [
+        {
+          "scenario": "brilho_+25_contraste_0.85",
+          "scenario_label": "Iluminação (+25) e contraste (0.85x)",
+          "target_image_id": "10aebf22-4f08-497b-96e8-ed66107926b7",
+          "target_filename": "210f5470-53b6-49d3-bdad-a14eedfb2179.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "ccbfd35a-f738-4053-921c-efeb1a86510b",
+              "filename": "d28ee889-3002-4fc0-9119-4943ae0385dd.jpg",
+              "score": 0.9988,
+              "distance": 0.0012
+            },
+            {
+              "rank": 2,
+              "image_id": "5c5cf9ea-72b9-4462-adfd-60d582a80f49",
+              "filename": "c7d6c151-2b7c-48a1-b269-b801ed4056f0.jpg",
+              "score": 0.9985,
+              "distance": 0.0015
+            },
+            {
+              "rank": 3,
+              "image_id": "dd6b8450-fbff-47ce-835f-f3e2518cff09",
+              "filename": "0f946327-8be8-44b8-9ab0-4a23b638c15c.jpg",
+              "score": 0.9985,
+              "distance": 0.0015
+            },
+            {
+              "rank": 4,
+              "image_id": "408c2142-e8d5-4c79-9fa9-c0af4b4d5506",
+              "filename": "796d89a4-d6dd-4d90-9d63-05d79d316ecf.jpg",
+              "score": 0.9984,
+              "distance": 0.0016
+            },
+            {
+              "rank": 5,
+              "image_id": "19c7496d-f0bb-47f3-8962-a447c90331b1",
+              "filename": "fe3185ab-fe30-41c7-8ddb-e3af24baa5d3.jpg",
+              "score": 0.9984,
+              "distance": 0.0016
+            }
+          ]
+        },
+        {
+          "scenario": "brilho_+25_contraste_0.85",
+          "scenario_label": "Iluminação (+25) e contraste (0.85x)",
+          "target_image_id": "3cec797b-9feb-48e5-9c4a-4e285faaea24",
+          "target_filename": "5dded37f-7bc4-47cc-afaf-07792bcf9eeb.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "164e7f33-1058-43fd-8bf2-6c8c79887f1f",
+              "filename": "3c20f92c-8d08-4c89-a46e-0020d816a495.jpg",
+              "score": 0.9991,
+              "distance": 0.0009
+            },
+            {
+              "rank": 2,
+              "image_id": "19e29fd4-ebf2-4644-b709-43d4ccfb05d4",
+              "filename": "81e7dea5-a412-41a4-8665-d4c45b459e43.jpg",
+              "score": 0.9991,
+              "distance": 0.0009
+            },
+            {
+              "rank": 3,
+              "image_id": "aa98d2ab-6b54-4143-9c8d-328cc4aba08b",
+              "filename": "264dc324-53d6-4d23-a040-366536e8b8fd.jpg",
+              "score": 0.999,
+              "distance": 0.001
+            },
+            {
+              "rank": 4,
+              "image_id": "c6e1b8fd-9c76-4475-b174-fc0a959cdd11",
+              "filename": "3daeafae-bbb4-473f-ac42-f52d60bf5e7e.jpg",
+              "score": 0.999,
+              "distance": 0.001
+            },
+            {
+              "rank": 5,
+              "image_id": "3c0f9fcf-0c43-42dc-bfe7-5b57da1d14ba",
+              "filename": "b0e970b4-5cd0-40db-8ec6-abe7e3e7a32a.jpg",
+              "score": 0.999,
+              "distance": 0.001
+            }
+          ]
+        },
+        {
+          "scenario": "brilho_+25_contraste_0.85",
+          "scenario_label": "Iluminação (+25) e contraste (0.85x)",
+          "target_image_id": "ec5ce457-0504-442e-8117-019d7eac8a26",
+          "target_filename": "7b8c6019-af58-4a20-b6bb-8a7e9b83f870.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "51e40cf6-b198-4d20-9710-0fbff909a73d",
+              "filename": "b359b483-1386-401e-b61f-f1f87ee6d105.jpg",
+              "score": 0.9942,
+              "distance": 0.0058
+            },
+            {
+              "rank": 2,
+              "image_id": "533ca9e0-e957-4d06-b3db-bfde09c84840",
+              "filename": "f4dddf8f-e312-4f8f-8c40-e600b53984a0.jpg",
+              "score": 0.9941,
+              "distance": 0.0059
+            },
+            {
+              "rank": 3,
+              "image_id": "072114f7-5d22-4a69-95e3-a4408497473a",
+              "filename": "6d2ae4ab-e1dd-40d8-8bf3-c407c220a1a5.jpg",
+              "score": 0.994,
+              "distance": 0.006
+            },
+            {
+              "rank": 4,
+              "image_id": "ff1e2d0b-b44b-4ee6-ac55-56f2d02efbe0",
+              "filename": "0da51924-e4f0-4bb8-8d6b-3d1d695b5eff.jpg",
+              "score": 0.9939,
+              "distance": 0.0061
+            },
+            {
+              "rank": 5,
+              "image_id": "19c7496d-f0bb-47f3-8962-a447c90331b1",
+              "filename": "fe3185ab-fe30-41c7-8ddb-e3af24baa5d3.jpg",
+              "score": 0.9938,
+              "distance": 0.0062
+            }
+          ]
+        },
+        {
+          "scenario": "brilho_+25_contraste_0.85",
+          "scenario_label": "Iluminação (+25) e contraste (0.85x)",
+          "target_image_id": "6ef58909-b9e4-45bd-9991-65c4147f7d37",
+          "target_filename": "b875dd49-cc63-41ee-bd2b-5a27d6773fb0.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "533ca9e0-e957-4d06-b3db-bfde09c84840",
+              "filename": "f4dddf8f-e312-4f8f-8c40-e600b53984a0.jpg",
+              "score": 0.9933,
+              "distance": 0.0067
+            },
+            {
+              "rank": 2,
+              "image_id": "51e40cf6-b198-4d20-9710-0fbff909a73d",
+              "filename": "b359b483-1386-401e-b61f-f1f87ee6d105.jpg",
+              "score": 0.9931,
+              "distance": 0.0069
+            },
+            {
+              "rank": 3,
+              "image_id": "8981dc4d-06d6-4add-95db-9a57c873f45d",
+              "filename": "0f9dbc9d-c3ed-49ce-a2ec-cb6e79dac494.jpg",
+              "score": 0.993,
+              "distance": 0.007
+            },
+            {
+              "rank": 4,
+              "image_id": "ccbfd35a-f738-4053-921c-efeb1a86510b",
+              "filename": "d28ee889-3002-4fc0-9119-4943ae0385dd.jpg",
+              "score": 0.9928,
+              "distance": 0.0072
+            },
+            {
+              "rank": 5,
+              "image_id": "19c7496d-f0bb-47f3-8962-a447c90331b1",
+              "filename": "fe3185ab-fe30-41c7-8ddb-e3af24baa5d3.jpg",
+              "score": 0.9928,
+              "distance": 0.0072
+            }
+          ]
+        },
+        {
+          "scenario": "brilho_+25_contraste_0.85",
+          "scenario_label": "Iluminação (+25) e contraste (0.85x)",
+          "target_image_id": "5a90f181-9756-4353-b2a0-ef1c7e586250",
+          "target_filename": "d786ad29-24e6-45c4-91a6-27eaa9da8243.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "ce6208c9-eee5-468e-9857-f1e8360778b5",
+              "filename": "80a21d6e-2aae-4715-a4de-a8c9efa2b4ac.jpg",
+              "score": 0.9976,
+              "distance": 0.0024
+            },
+            {
+              "rank": 2,
+              "image_id": "164e7f33-1058-43fd-8bf2-6c8c79887f1f",
+              "filename": "3c20f92c-8d08-4c89-a46e-0020d816a495.jpg",
+              "score": 0.9974,
+              "distance": 0.0026
+            },
+            {
+              "rank": 3,
+              "image_id": "aa98d2ab-6b54-4143-9c8d-328cc4aba08b",
+              "filename": "264dc324-53d6-4d23-a040-366536e8b8fd.jpg",
+              "score": 0.9974,
+              "distance": 0.0026
+            },
+            {
+              "rank": 4,
+              "image_id": "b4290c1c-e56f-4ae5-8482-ca5039f0d0d8",
+              "filename": "994cb4c1-b792-436d-96ec-6b0e8d8c7158.jpg",
+              "score": 0.9971,
+              "distance": 0.0029
+            },
+            {
+              "rank": 5,
+              "image_id": "12bba1c1-d605-405c-a355-3204b8b5f529",
+              "filename": "9fbdf934-3d75-43df-a41d-9773af84f437.jpg",
+              "score": 0.997,
+              "distance": 0.003
+            }
+          ]
+        },
+        {
+          "scenario": "brilho_+25_contraste_0.85",
+          "scenario_label": "Iluminação (+25) e contraste (0.85x)",
+          "target_image_id": "2634025f-7db3-44e2-855b-73cad39812d7",
+          "target_filename": "e84540eb-b441-4aa8-8772-944e86397410.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "8981dc4d-06d6-4add-95db-9a57c873f45d",
+              "filename": "0f9dbc9d-c3ed-49ce-a2ec-cb6e79dac494.jpg",
+              "score": 0.9988,
+              "distance": 0.0012
+            },
+            {
+              "rank": 2,
+              "image_id": "516cba47-6421-4168-b8e4-998ad2ebaf0a",
+              "filename": "485d926a-0581-4154-bb5e-3e9d04aae469.jpg",
+              "score": 0.9987,
+              "distance": 0.0013
+            },
+            {
+              "rank": 3,
+              "image_id": "533ca9e0-e957-4d06-b3db-bfde09c84840",
+              "filename": "f4dddf8f-e312-4f8f-8c40-e600b53984a0.jpg",
+              "score": 0.9987,
+              "distance": 0.0013
+            },
+            {
+              "rank": 4,
+              "image_id": "51e40cf6-b198-4d20-9710-0fbff909a73d",
+              "filename": "b359b483-1386-401e-b61f-f1f87ee6d105.jpg",
+              "score": 0.9986,
+              "distance": 0.0014
+            },
+            {
+              "rank": 5,
+              "image_id": "5c5cf9ea-72b9-4462-adfd-60d582a80f49",
+              "filename": "c7d6c151-2b7c-48a1-b269-b801ed4056f0.jpg",
+              "score": 0.9986,
+              "distance": 0.0014
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "c85d16a3-514a-482d-8e8c-44145a3587a6",
+          "target_filename": "00041167-86d7-46d2-aac1-cab8843442c3.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "346ccdeb-3cbb-48a5-ac8f-88bc0e3291db",
+              "filename": "795bbcbb-937f-40a2-a08f-29bb56b84e46.jpg",
+              "score": 0.9981,
+              "distance": 0.0019
+            },
+            {
+              "rank": 2,
+              "image_id": "0a58733d-5318-4162-9fb8-96c5d3575f20",
+              "filename": "fa15dffa-e1e0-497d-b5e8-34f070cdb664.jpg",
+              "score": 0.9978,
+              "distance": 0.0022
+            },
+            {
+              "rank": 3,
+              "image_id": "057dd301-14cc-4c36-94d3-f68f978d500d",
+              "filename": "130d2939-9f36-48aa-8799-0c1dba7135b8.jpg",
+              "score": 0.9978,
+              "distance": 0.0022
+            },
+            {
+              "rank": 4,
+              "image_id": "06d602ce-71f9-4942-a34d-6f763998387a",
+              "filename": "459af06e-3896-4bb4-992d-43cb41f9f510.jpg",
+              "score": 0.9974,
+              "distance": 0.0026
+            },
+            {
+              "rank": 5,
+              "image_id": "3e6c3c65-734e-4bb7-be21-d85de77ee7f0",
+              "filename": "cc6e8ce8-e992-4bb6-89ef-a91f7e1f7bcf.jpg",
+              "score": 0.9962,
+              "distance": 0.0038
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "3cec797b-9feb-48e5-9c4a-4e285faaea24",
+          "target_filename": "5dded37f-7bc4-47cc-afaf-07792bcf9eeb.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "192fc39e-5640-474d-8a85-7509b9824852",
+              "filename": "8e2999ce-aa03-423a-8912-4a414cb3e275.jpg",
+              "score": 0.9997,
+              "distance": 0.0003
+            },
+            {
+              "rank": 2,
+              "image_id": "452506e2-fcda-4379-ab7d-a2488d29337f",
+              "filename": "ca74dfd7-d34c-4065-b139-0cde96f71590.jpg",
+              "score": 0.9997,
+              "distance": 0.0003
+            },
+            {
+              "rank": 3,
+              "image_id": "f5875a99-d52d-4add-8c2d-2b083ea05ed3",
+              "filename": "7b4fdae3-a5e1-45dd-9d17-75758630d82d.jpg",
+              "score": 0.9996,
+              "distance": 0.0004
+            },
+            {
+              "rank": 4,
+              "image_id": "f9eca3b3-d0e1-46ab-aa53-c95926b653ab",
+              "filename": "5293e011-e24a-45b5-aa12-3536a74aaec4.jpg",
+              "score": 0.9996,
+              "distance": 0.0004
+            },
+            {
+              "rank": 5,
+              "image_id": "0b05c1c4-4bc9-4ad2-8862-b628f80baea0",
+              "filename": "53f30991-7d03-45f1-b16c-bd09d1a369d5.jpg",
+              "score": 0.9996,
+              "distance": 0.0004
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "ec5ce457-0504-442e-8117-019d7eac8a26",
+          "target_filename": "7b8c6019-af58-4a20-b6bb-8a7e9b83f870.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "4a0ff554-d5ba-4bea-ab5f-a8cba2f59434",
+              "filename": "575d8d5a-4ccf-41eb-8ed5-41e42e6f9588.jpg",
+              "score": 0.9981,
+              "distance": 0.0019
+            },
+            {
+              "rank": 2,
+              "image_id": "677a2983-fee9-47f0-89cd-fab50321bc81",
+              "filename": "dd1e7c8e-6715-43bd-bffc-15781bb08575.jpg",
+              "score": 0.9953,
+              "distance": 0.0047
+            },
+            {
+              "rank": 3,
+              "image_id": "6c912b97-a76b-42c5-b530-6f68048baa2d",
+              "filename": "822f807d-938e-4df6-a115-60d9eb194da4.jpg",
+              "score": 0.9951,
+              "distance": 0.0049
+            },
+            {
+              "rank": 4,
+              "image_id": "9855fcb7-1ec5-4066-b137-6cf2a79e1485",
+              "filename": "1aeece05-0b48-4c49-9990-33d84007a3f8.jpg",
+              "score": 0.995,
+              "distance": 0.005
+            },
+            {
+              "rank": 5,
+              "image_id": "4d3f6b6f-999f-4408-9613-9878e949914a",
+              "filename": "fe430038-b0d1-4713-8b64-daddf987d62d.jpg",
+              "score": 0.9948,
+              "distance": 0.0052
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "fc08b087-028a-4706-aab6-64498ace712c",
+          "target_filename": "8ac95fd3-5af9-4b4b-9e9d-89e360f0c753.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "2d277348-da9a-4811-b980-cd12ecefbdb0",
+              "filename": "fa363c30-3df1-4ae4-8977-d61b0f35d3af.jpg",
+              "score": 0.9997,
+              "distance": 0.0003
+            },
+            {
+              "rank": 2,
+              "image_id": "ab6af7b4-d650-4d2a-b512-a98b44a314f2",
+              "filename": "c120222a-fafd-40bf-981e-6250f84c2ace.jpg",
+              "score": 0.9986,
+              "distance": 0.0014
+            },
+            {
+              "rank": 3,
+              "image_id": "1f58ad85-7e64-4f5a-a6d3-9cdc1935e1bd",
+              "filename": "1c87a583-c96e-4df3-be48-ae1198b76602.jpg",
+              "score": 0.9981,
+              "distance": 0.0019
+            },
+            {
+              "rank": 4,
+              "image_id": "0662335c-40a9-4878-88bd-8317017847c4",
+              "filename": "4e8a3fb8-a5c2-4be0-8c04-6ecf087fe04a.jpg",
+              "score": 0.998,
+              "distance": 0.002
+            },
+            {
+              "rank": 5,
+              "image_id": "1fe5cc95-295d-4289-8295-ce51c8a09363",
+              "filename": "f92c70d9-e1a9-4467-ac35-07b0ee93ce0a.jpg",
+              "score": 0.9978,
+              "distance": 0.0022
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "ceb3c9be-9835-4977-9506-97ca246f7e09",
+          "target_filename": "9e926082-dd94-4a18-a354-dfd96786f83e.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "67f59bb8-c0ef-4f6b-b94c-472fe777687c",
+              "filename": "231cd7d0-4129-4b7a-b900-e90947ff5754.jpg",
+              "score": 0.999,
+              "distance": 0.001
+            },
+            {
+              "rank": 2,
+              "image_id": "0a8ec4ce-1b04-4b5e-913e-ddd1209cb702",
+              "filename": "6f52dc67-e7f7-4d8b-83ea-e9cc254a70db.jpg",
+              "score": 0.998,
+              "distance": 0.002
+            },
+            {
+              "rank": 3,
+              "image_id": "84e3a5a0-3000-45ef-a152-ef28fc315635",
+              "filename": "acab7bb4-582a-4c1a-9246-e9c96fbfebad.jpg",
+              "score": 0.9966,
+              "distance": 0.0034
+            },
+            {
+              "rank": 4,
+              "image_id": "fbe2ea82-d6b3-4d20-919e-9d75937b84a2",
+              "filename": "b8564445-3b45-466e-bd92-53b34f1fc5c1.jpg",
+              "score": 0.9965,
+              "distance": 0.0035
+            },
+            {
+              "rank": 5,
+              "image_id": "d44b7a9e-335c-4a4e-808e-93bd2a234a2d",
+              "filename": "5c624d0b-f9d5-4676-ac93-7ea47c2e12de.jpg",
+              "score": 0.9964,
+              "distance": 0.0036
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "6ef58909-b9e4-45bd-9991-65c4147f7d37",
+          "target_filename": "b875dd49-cc63-41ee-bd2b-5a27d6773fb0.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "4a0ff554-d5ba-4bea-ab5f-a8cba2f59434",
+              "filename": "575d8d5a-4ccf-41eb-8ed5-41e42e6f9588.jpg",
+              "score": 0.9981,
+              "distance": 0.0019
+            },
+            {
+              "rank": 2,
+              "image_id": "677a2983-fee9-47f0-89cd-fab50321bc81",
+              "filename": "dd1e7c8e-6715-43bd-bffc-15781bb08575.jpg",
+              "score": 0.9958,
+              "distance": 0.0042
+            },
+            {
+              "rank": 3,
+              "image_id": "6c912b97-a76b-42c5-b530-6f68048baa2d",
+              "filename": "822f807d-938e-4df6-a115-60d9eb194da4.jpg",
+              "score": 0.9956,
+              "distance": 0.0044
+            },
+            {
+              "rank": 4,
+              "image_id": "7952f33d-2b1b-4ab8-b3ec-1f3da8754158",
+              "filename": "41c38df5-a295-4699-9c24-a672d85b19f9.jpg",
+              "score": 0.9955,
+              "distance": 0.0045
+            },
+            {
+              "rank": 5,
+              "image_id": "9855fcb7-1ec5-4066-b137-6cf2a79e1485",
+              "filename": "1aeece05-0b48-4c49-9990-33d84007a3f8.jpg",
+              "score": 0.9955,
+              "distance": 0.0045
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "5a90f181-9756-4353-b2a0-ef1c7e586250",
+          "target_filename": "d786ad29-24e6-45c4-91a6-27eaa9da8243.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "ce6208c9-eee5-468e-9857-f1e8360778b5",
+              "filename": "80a21d6e-2aae-4715-a4de-a8c9efa2b4ac.jpg",
+              "score": 0.999,
+              "distance": 0.001
+            },
+            {
+              "rank": 2,
+              "image_id": "b4290c1c-e56f-4ae5-8482-ca5039f0d0d8",
+              "filename": "994cb4c1-b792-436d-96ec-6b0e8d8c7158.jpg",
+              "score": 0.9989,
+              "distance": 0.0011
+            },
+            {
+              "rank": 3,
+              "image_id": "33b1527e-31d1-4678-9a4a-602c4239fbf4",
+              "filename": "75a2e876-17f2-4202-beb0-c86a171c96dc.jpg",
+              "score": 0.9986,
+              "distance": 0.0014
+            },
+            {
+              "rank": 4,
+              "image_id": "4203289c-8465-45e2-bafd-6a52baf53804",
+              "filename": "6ada76cb-13a8-41a0-8ab3-5f35dbe94628.jpg",
+              "score": 0.9985,
+              "distance": 0.0015
+            },
+            {
+              "rank": 5,
+              "image_id": "12d406f6-7b1c-4976-ab46-1a795f0a1d73",
+              "filename": "b12b548d-9b08-42a3-96cb-fb7cdf51f371.jpg",
+              "score": 0.9985,
+              "distance": 0.0015
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "2634025f-7db3-44e2-855b-73cad39812d7",
+          "target_filename": "e84540eb-b441-4aa8-8772-944e86397410.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "44eb791b-93a0-40c6-81b1-7716a00d1fc1",
+              "filename": "de83eb47-17cf-4fdd-a7e1-62d874d5326c.jpg",
+              "score": 0.9997,
+              "distance": 0.0003
+            },
+            {
+              "rank": 2,
+              "image_id": "ccbfd35a-f738-4053-921c-efeb1a86510b",
+              "filename": "d28ee889-3002-4fc0-9119-4943ae0385dd.jpg",
+              "score": 0.9997,
+              "distance": 0.0003
+            },
+            {
+              "rank": 3,
+              "image_id": "788be23b-6719-4df1-85b3-15aff4cdeeae",
+              "filename": "d29600ef-536e-4b25-980b-22771e5b3f8d.jpg",
+              "score": 0.9997,
+              "distance": 0.0003
+            },
+            {
+              "rank": 4,
+              "image_id": "a05f3c4d-2c77-4885-b844-999f940a7e6d",
+              "filename": "2c9c9431-f948-4a3b-902f-a620481a7ee9.jpg",
+              "score": 0.9996,
+              "distance": 0.0004
+            },
+            {
+              "rank": 5,
+              "image_id": "d799d769-115c-467d-a5c4-7061c5ea035b",
+              "filename": "64f9d9cb-c485-46a2-b48a-778a9e05719a.jpg",
+              "score": 0.9996,
+              "distance": 0.0004
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "a15b9822-9172-4cd0-9447-778f81995cb7",
+          "target_filename": "f64c2248-48c4-43fb-a8ac-b79bd0af0131.jpg",
+          "target_rank": null,
+          "target_score": null,
+          "reciprocal_rank": 0.0,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "33c29b07-3860-4b9f-a54c-0c6b4428da93",
+              "filename": "5a43d10c-d583-4378-b044-1d3fde864743.jpg",
+              "score": 0.9997,
+              "distance": 0.0003
+            },
+            {
+              "rank": 2,
+              "image_id": "e4bb20e7-995f-463e-b3f2-7bff417fb16b",
+              "filename": "673062f6-c247-4dbf-ac7f-ec6d781cba3c.jpg",
+              "score": 0.9981,
+              "distance": 0.0019
+            },
+            {
+              "rank": 3,
+              "image_id": "12016036-69f1-4b80-9d64-5a9c44addcb0",
+              "filename": "ac61c716-83d7-41e7-8d06-c5122750bef4.jpg",
+              "score": 0.998,
+              "distance": 0.002
+            },
+            {
+              "rank": 4,
+              "image_id": "da28f569-d61a-4ca8-bb45-2273f76e9a43",
+              "filename": "6365ffd1-989d-4d12-844a-17a4cdb438df.jpg",
+              "score": 0.9977,
+              "distance": 0.0023
+            },
+            {
+              "rank": 5,
+              "image_id": "010eb4ca-5497-4c84-a4b2-88cc157ef773",
+              "filename": "370133f8-a393-4d14-aac9-9b8fb9dc9091.jpg",
+              "score": 0.9975,
+              "distance": 0.0025
+            }
+          ]
+        }
+      ]
+    },
+    "deep": {
+      "approach": "deep",
+      "total_queries": 180,
+      "misses_top1": 19,
+      "misses_top5": 4,
+      "misses_top10": 1,
+      "misses_top1_by_scenario": {
+        "gauss3_ruido15": 7,
+        "combinado": 5,
+        "rotacao_20deg": 7
+      },
+      "worst_cases": [
+        {
+          "scenario": "gauss3_ruido15",
+          "scenario_label": "Borramento (3x3) + ruído (σ=15)",
+          "target_image_id": "9e7ac7b9-70b5-4f13-b94c-aac0bce7c6fc",
+          "target_filename": "d1772d2c-5610-4fda-80db-6c427697508a.jpg",
+          "target_rank": 16,
+          "target_score": 0.9018,
+          "reciprocal_rank": 0.0625,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "ec73c479-de4f-40dd-bc0c-852a986976ad",
+              "filename": "e3255cd5-1d29-4cc8-85c1-6c33f606df16.jpg",
+              "score": 0.921,
+              "distance": 0.079
+            },
+            {
+              "rank": 2,
+              "image_id": "f07f8f31-af6b-4f34-823f-7c1ad9a28906",
+              "filename": "935df5d3-6d06-42d5-a566-e5d3cf841cdb.jpg",
+              "score": 0.9132,
+              "distance": 0.0868
+            },
+            {
+              "rank": 3,
+              "image_id": "0a851548-d3c8-4bc8-b3ed-0d7881a6bf2c",
+              "filename": "9998c416-e14e-4c6a-a542-27c420c545ca.jpg",
+              "score": 0.912,
+              "distance": 0.088
+            },
+            {
+              "rank": 4,
+              "image_id": "fa95d734-c738-4f99-9709-c16c52d7a20b",
+              "filename": "0ea373fa-abcf-44bd-9d12-ef44fdbb3da7.jpg",
+              "score": 0.9104,
+              "distance": 0.0896
+            },
+            {
+              "rank": 5,
+              "image_id": "b2c3e878-d06b-4fac-842c-5b51d3901b25",
+              "filename": "72bd065e-2003-4411-8312-d704dd507e16.jpg",
+              "score": 0.9089,
+              "distance": 0.0911
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "ec5ce457-0504-442e-8117-019d7eac8a26",
+          "target_filename": "7b8c6019-af58-4a20-b6bb-8a7e9b83f870.jpg",
+          "target_rank": 9,
+          "target_score": 0.8778,
+          "reciprocal_rank": 0.1111,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "6d70b582-f139-4c5d-9799-85b4dc79b356",
+              "filename": "cbfc42d2-af05-425a-ab66-a78f15d2edff.jpg",
+              "score": 0.9033,
+              "distance": 0.0967
+            },
+            {
+              "rank": 2,
+              "image_id": "823e57f5-c08d-4159-87f6-0de387c95b5b",
+              "filename": "373e9c32-ef4b-4c36-9fab-17c790f80378.jpg",
+              "score": 0.8902,
+              "distance": 0.1098
+            },
+            {
+              "rank": 3,
+              "image_id": "2eef1533-37f6-4ca8-89c9-585935f62119",
+              "filename": "7230f6d1-ef39-46ab-972f-a4535daf4fd7.jpg",
+              "score": 0.8875,
+              "distance": 0.1125
+            },
+            {
+              "rank": 4,
+              "image_id": "6ef58909-b9e4-45bd-9991-65c4147f7d37",
+              "filename": "b875dd49-cc63-41ee-bd2b-5a27d6773fb0.jpg",
+              "score": 0.8866,
+              "distance": 0.1134
+            },
+            {
+              "rank": 5,
+              "image_id": "45c3df47-75be-4373-ae95-021a3a68385f",
+              "filename": "20ffff43-9fe3-4742-9a90-2d7dac4c751d.jpg",
+              "score": 0.8842,
+              "distance": 0.1158
+            }
+          ]
+        },
+        {
+          "scenario": "rotacao_20deg",
+          "scenario_label": "Rotação moderada (20°)",
+          "target_image_id": "ec5ce457-0504-442e-8117-019d7eac8a26",
+          "target_filename": "7b8c6019-af58-4a20-b6bb-8a7e9b83f870.jpg",
+          "target_rank": 9,
+          "target_score": 0.8978,
+          "reciprocal_rank": 0.1111,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "6d70b582-f139-4c5d-9799-85b4dc79b356",
+              "filename": "cbfc42d2-af05-425a-ab66-a78f15d2edff.jpg",
+              "score": 0.9372,
+              "distance": 0.0628
+            },
+            {
+              "rank": 2,
+              "image_id": "823e57f5-c08d-4159-87f6-0de387c95b5b",
+              "filename": "373e9c32-ef4b-4c36-9fab-17c790f80378.jpg",
+              "score": 0.9343,
+              "distance": 0.0657
+            },
+            {
+              "rank": 3,
+              "image_id": "01ff4933-8bc0-401f-af4a-f75bc69459d1",
+              "filename": "d31cd812-ded1-4f65-a69c-c9626af619e4.jpg",
+              "score": 0.9327,
+              "distance": 0.0673
+            },
+            {
+              "rank": 4,
+              "image_id": "da23c740-d1b3-4525-80d3-3c45bee8c07d",
+              "filename": "426f800e-c68a-4027-9751-97b2d9ab2867.jpg",
+              "score": 0.9307,
+              "distance": 0.0693
+            },
+            {
+              "rank": 5,
+              "image_id": "34375927-f6a4-45aa-91b2-02c285f158c2",
+              "filename": "7d70f7b0-b4c3-47ef-a12c-25bbd5576e43.jpg",
+              "score": 0.9091,
+              "distance": 0.0909
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "cb6c1b2c-e261-4498-b9a5-75f13a48c568",
+          "target_filename": "4856f17c-ffe7-4fc3-ba1c-90173f61a3a2.jpg",
+          "target_rank": 7,
+          "target_score": 0.9229,
+          "reciprocal_rank": 0.1429,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "063539f7-cdc3-4091-a4f2-6f908beee08d",
+              "filename": "47da1e31-2288-4639-9ce6-d98e58f48ad5.jpg",
+              "score": 0.9343,
+              "distance": 0.0657
+            },
+            {
+              "rank": 2,
+              "image_id": "e76cf37e-5826-4e2f-8d21-a3cb611909af",
+              "filename": "aacafbd1-63bb-4b12-adc4-94331f0b1368.jpg",
+              "score": 0.9312,
+              "distance": 0.0688
+            },
+            {
+              "rank": 3,
+              "image_id": "0f500de4-f2da-4af3-adca-4d90ea8321a5",
+              "filename": "015dc256-4446-4c31-a854-abc45b75d05f.jpg",
+              "score": 0.9306,
+              "distance": 0.0694
+            },
+            {
+              "rank": 4,
+              "image_id": "39dc6d74-2158-4de5-bce0-f40061cbe35f",
+              "filename": "9ae23150-8896-4680-8635-9fefffb8d39d.jpg",
+              "score": 0.9285,
+              "distance": 0.0715
+            },
+            {
+              "rank": 5,
+              "image_id": "978ffb5e-89de-46d8-bda2-dcf3266633d6",
+              "filename": "028f64a4-951f-4853-a0ee-c11868a0d0b7.jpg",
+              "score": 0.9269,
+              "distance": 0.0731
+            }
+          ]
+        },
+        {
+          "scenario": "rotacao_20deg",
+          "scenario_label": "Rotação moderada (20°)",
+          "target_image_id": "c85d16a3-514a-482d-8e8c-44145a3587a6",
+          "target_filename": "00041167-86d7-46d2-aac1-cab8843442c3.jpg",
+          "target_rank": 5,
+          "target_score": 0.9217,
+          "reciprocal_rank": 0.2,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "ea13daaa-e2e9-4c9b-8d43-6cf42926af76",
+              "filename": "5bd057f5-263e-4854-b54e-9034b0ef5cdd.jpg",
+              "score": 0.9355,
+              "distance": 0.0645
+            },
+            {
+              "rank": 2,
+              "image_id": "a59bfd0d-016a-4c85-aa36-3d0bb17e56ba",
+              "filename": "9f9cfe89-fa0d-4723-94e5-7dbed7d54e90.jpg",
+              "score": 0.935,
+              "distance": 0.065
+            },
+            {
+              "rank": 3,
+              "image_id": "e87a12fc-f273-412f-9d7f-1940eeccbbd6",
+              "filename": "349bdc66-e28d-420f-a5ab-6d627f1d5905.jpg",
+              "score": 0.9242,
+              "distance": 0.0758
+            },
+            {
+              "rank": 4,
+              "image_id": "346ccdeb-3cbb-48a5-ac8f-88bc0e3291db",
+              "filename": "795bbcbb-937f-40a2-a08f-29bb56b84e46.jpg",
+              "score": 0.9225,
+              "distance": 0.0775
+            }
+          ]
+        },
+        {
+          "scenario": "rotacao_20deg",
+          "scenario_label": "Rotação moderada (20°)",
+          "target_image_id": "469959e2-1ec8-43c2-8562-07da851f00f0",
+          "target_filename": "7398b7a9-3d45-4cb4-8297-c44cedf7b866.jpg",
+          "target_rank": 5,
+          "target_score": 0.9166,
+          "reciprocal_rank": 0.2,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "823e57f5-c08d-4159-87f6-0de387c95b5b",
+              "filename": "373e9c32-ef4b-4c36-9fab-17c790f80378.jpg",
+              "score": 0.9411,
+              "distance": 0.0589
+            },
+            {
+              "rank": 2,
+              "image_id": "01ff4933-8bc0-401f-af4a-f75bc69459d1",
+              "filename": "d31cd812-ded1-4f65-a69c-c9626af619e4.jpg",
+              "score": 0.9388,
+              "distance": 0.0612
+            },
+            {
+              "rank": 3,
+              "image_id": "da23c740-d1b3-4525-80d3-3c45bee8c07d",
+              "filename": "426f800e-c68a-4027-9751-97b2d9ab2867.jpg",
+              "score": 0.9252,
+              "distance": 0.0748
+            },
+            {
+              "rank": 4,
+              "image_id": "6d70b582-f139-4c5d-9799-85b4dc79b356",
+              "filename": "cbfc42d2-af05-425a-ab66-a78f15d2edff.jpg",
+              "score": 0.9177,
+              "distance": 0.0823
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "c85d16a3-514a-482d-8e8c-44145a3587a6",
+          "target_filename": "00041167-86d7-46d2-aac1-cab8843442c3.jpg",
+          "target_rank": 4,
+          "target_score": 0.9351,
+          "reciprocal_rank": 0.25,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "ea13daaa-e2e9-4c9b-8d43-6cf42926af76",
+              "filename": "5bd057f5-263e-4854-b54e-9034b0ef5cdd.jpg",
+              "score": 0.95,
+              "distance": 0.05
+            },
+            {
+              "rank": 2,
+              "image_id": "df113bae-84a1-441b-97f2-9ae691a31b26",
+              "filename": "40016468-0e0a-47f9-bbf7-c5971973933a.jpg",
+              "score": 0.9433,
+              "distance": 0.0567
+            },
+            {
+              "rank": 3,
+              "image_id": "346ccdeb-3cbb-48a5-ac8f-88bc0e3291db",
+              "filename": "795bbcbb-937f-40a2-a08f-29bb56b84e46.jpg",
+              "score": 0.9359,
+              "distance": 0.0641
+            }
+          ]
+        },
+        {
+          "scenario": "gauss3_ruido15",
+          "scenario_label": "Borramento (3x3) + ruído (σ=15)",
+          "target_image_id": "ec5ce457-0504-442e-8117-019d7eac8a26",
+          "target_filename": "7b8c6019-af58-4a20-b6bb-8a7e9b83f870.jpg",
+          "target_rank": 4,
+          "target_score": 0.8028,
+          "reciprocal_rank": 0.25,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "6ef58909-b9e4-45bd-9991-65c4147f7d37",
+              "filename": "b875dd49-cc63-41ee-bd2b-5a27d6773fb0.jpg",
+              "score": 0.8286,
+              "distance": 0.1714
+            },
+            {
+              "rank": 2,
+              "image_id": "6d70b582-f139-4c5d-9799-85b4dc79b356",
+              "filename": "cbfc42d2-af05-425a-ab66-a78f15d2edff.jpg",
+              "score": 0.805,
+              "distance": 0.195
+            },
+            {
+              "rank": 3,
+              "image_id": "45c3df47-75be-4373-ae95-021a3a68385f",
+              "filename": "20ffff43-9fe3-4742-9a90-2d7dac4c751d.jpg",
+              "score": 0.8047,
+              "distance": 0.1953
+            }
+          ]
+        },
+        {
+          "scenario": "gauss3_ruido15",
+          "scenario_label": "Borramento (3x3) + ruído (σ=15)",
+          "target_image_id": "469959e2-1ec8-43c2-8562-07da851f00f0",
+          "target_filename": "7398b7a9-3d45-4cb4-8297-c44cedf7b866.jpg",
+          "target_rank": 3,
+          "target_score": 0.8605,
+          "reciprocal_rank": 0.3333,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "45c3df47-75be-4373-ae95-021a3a68385f",
+              "filename": "20ffff43-9fe3-4742-9a90-2d7dac4c751d.jpg",
+              "score": 0.8694,
+              "distance": 0.1306
+            },
+            {
+              "rank": 2,
+              "image_id": "d973bcff-d5d2-47be-b146-52505e92c301",
+              "filename": "ea317536-c8e3-405d-8506-fad96dc97458.jpg",
+              "score": 0.8613,
+              "distance": 0.1387
+            }
+          ]
+        },
+        {
+          "scenario": "gauss3_ruido15",
+          "scenario_label": "Borramento (3x3) + ruído (σ=15)",
+          "target_image_id": "04ea4949-2edc-4efb-93c1-c9f58f10c292",
+          "target_filename": "af1bdc11-7656-42aa-a286-e4d75b1fee07.jpg",
+          "target_rank": 3,
+          "target_score": 0.9282,
+          "reciprocal_rank": 0.3333,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "a15b9822-9172-4cd0-9447-778f81995cb7",
+              "filename": "f64c2248-48c4-43fb-a8ac-b79bd0af0131.jpg",
+              "score": 0.929,
+              "distance": 0.071
+            },
+            {
+              "rank": 2,
+              "image_id": "2d277348-da9a-4811-b980-cd12ecefbdb0",
+              "filename": "fa363c30-3df1-4ae4-8977-d61b0f35d3af.jpg",
+              "score": 0.9287,
+              "distance": 0.0713
+            }
+          ]
+        },
+        {
+          "scenario": "gauss3_ruido15",
+          "scenario_label": "Borramento (3x3) + ruído (σ=15)",
+          "target_image_id": "0f71030c-68ac-4f89-8e1d-c6efcaff5c9e",
+          "target_filename": "ca91aca6-2756-4366-bbc6-1896205300a2.jpg",
+          "target_rank": 3,
+          "target_score": 0.8815,
+          "reciprocal_rank": 0.3333,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "e0ac901e-2544-4458-a0b9-ea6792458bdb",
+              "filename": "ebf149d0-bfd7-4fe2-9155-4951a47288ac.jpg",
+              "score": 0.8924,
+              "distance": 0.1076
+            },
+            {
+              "rank": 2,
+              "image_id": "ce6208c9-eee5-468e-9857-f1e8360778b5",
+              "filename": "80a21d6e-2aae-4715-a4de-a8c9efa2b4ac.jpg",
+              "score": 0.8845,
+              "distance": 0.1155
+            }
+          ]
+        },
+        {
+          "scenario": "rotacao_20deg",
+          "scenario_label": "Rotação moderada (20°)",
+          "target_image_id": "6ef58909-b9e4-45bd-9991-65c4147f7d37",
+          "target_filename": "b875dd49-cc63-41ee-bd2b-5a27d6773fb0.jpg",
+          "target_rank": 3,
+          "target_score": 0.9135,
+          "reciprocal_rank": 0.3333,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "823e57f5-c08d-4159-87f6-0de387c95b5b",
+              "filename": "373e9c32-ef4b-4c36-9fab-17c790f80378.jpg",
+              "score": 0.925,
+              "distance": 0.075
+            },
+            {
+              "rank": 2,
+              "image_id": "6d70b582-f139-4c5d-9799-85b4dc79b356",
+              "filename": "cbfc42d2-af05-425a-ab66-a78f15d2edff.jpg",
+              "score": 0.9233,
+              "distance": 0.0767
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "ee9d53f0-df1f-45f2-b391-4b9235513813",
+          "target_filename": "96c40a69-757e-4e2f-94b4-8b70c31c70e6.jpg",
+          "target_rank": 2,
+          "target_score": 0.9461,
+          "reciprocal_rank": 0.5,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "46949ae8-d18a-4754-89a7-dd4f8bfd4e0e",
+              "filename": "36d7037f-7811-44a9-8dbb-a10068953ebc.jpg",
+              "score": 0.9477,
+              "distance": 0.0523
+            }
+          ]
+        },
+        {
+          "scenario": "combinado",
+          "scenario_label": "Combinado (12°, 0.9x, +15, σ=8)",
+          "target_image_id": "04ea4949-2edc-4efb-93c1-c9f58f10c292",
+          "target_filename": "af1bdc11-7656-42aa-a286-e4d75b1fee07.jpg",
+          "target_rank": 2,
+          "target_score": 0.9375,
+          "reciprocal_rank": 0.5,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "12016036-69f1-4b80-9d64-5a9c44addcb0",
+              "filename": "ac61c716-83d7-41e7-8d06-c5122750bef4.jpg",
+              "score": 0.9386,
+              "distance": 0.0614
+            }
+          ]
+        },
+        {
+          "scenario": "gauss3_ruido15",
+          "scenario_label": "Borramento (3x3) + ruído (σ=15)",
+          "target_image_id": "c85d16a3-514a-482d-8e8c-44145a3587a6",
+          "target_filename": "00041167-86d7-46d2-aac1-cab8843442c3.jpg",
+          "target_rank": 2,
+          "target_score": 0.9346,
+          "reciprocal_rank": 0.5,
+          "false_positives_above_target": [
+            {
+              "rank": 1,
+              "image_id": "3174e8c2-ca02-4979-8ed5-2bf2827edc28",
+              "filename": "2d6e092a-5da7-4284-b8ce-ab5773e19bd9.jpg",
+              "score": 0.9377,
+              "distance": 0.0623
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
