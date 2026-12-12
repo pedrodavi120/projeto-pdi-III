@@ -1,0 +1,1494 @@
+{
+  "generated_at_utc": "2026-12-12T00:35:26.335151+00:00",
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cpu_count": 12,
+    "memory_total_mb": 16305.54,
+    "process_rss_mb": 312.37
+  },
+  "by_volume": [
+    {
+      "n": 50,
+      "rss_initial_mb": 312.37,
+      "rss_final_mb": 441.18,
+      "indexing": {
+        "traditional": {
+          "approach": "traditional",
+          "processed_count": 50,
+          "vector_dimension": 35,
+          "extraction_total_ms": 529.273,
+          "indexing_ms": 2.36,
+          "total_ms": 539.285,
+          "index_path": "C:\\Users\\Luke\\AppData\\Local\\Temp\\cbir_arch_exp_l0pa_4nv\\data_50\\indices\\traditional.faiss",
+          "index_size_kb": 9.31,
+          "rss_after_mb": 321.56
+        },
+        "deep": {
+          "approach": "deep",
+          "processed_count": 50,
+          "vector_dimension": 384,
+          "extraction_total_ms": 10045.984,
+          "indexing_ms": 1.686,
+          "total_ms": 10058.339,
+          "index_path": "C:\\Users\\Luke\\AppData\\Local\\Temp\\cbir_arch_exp_l0pa_4nv\\data_50\\indices\\deep.faiss",
+          "index_size_kb": 77.47,
+          "rss_after_mb": 424.67
+        }
+      },
+      "search": {
+        "traditional": {
+          "5": {
+            "throughput_qps": 57.424,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 14.43,
+              "stdev_ms": 4.868,
+              "min_ms": 11.635,
+              "p50_ms": 13.344,
+              "p95_ms": 16.649,
+              "p99_ms": 30.987,
+              "max_ms": 34.572
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.373,
+              "stdev_ms": 0.116,
+              "min_ms": 0.28,
+              "p50_ms": 0.329,
+              "p95_ms": 0.628,
+              "p99_ms": 0.71,
+              "max_ms": 0.73
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 7.955,
+              "stdev_ms": 3.883,
+              "min_ms": 6.014,
+              "p50_ms": 7.095,
+              "p95_ms": 9.465,
+              "p99_ms": 21.239,
+              "max_ms": 24.183
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.136,
+              "stdev_ms": 0.067,
+              "min_ms": 0.105,
+              "p50_ms": 0.123,
+              "p95_ms": 0.152,
+              "p99_ms": 0.366,
+              "max_ms": 0.42
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 11.08,
+              "stdev_ms": 4.571,
+              "min_ms": 8.721,
+              "p50_ms": 10.248,
+              "p95_ms": 12.538,
+              "p99_ms": 26.616,
+              "max_ms": 30.136
+            }
+          },
+          "10": {
+            "throughput_qps": 72.199,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 13.38,
+              "stdev_ms": 2.061,
+              "min_ms": 11.794,
+              "p50_ms": 12.733,
+              "p95_ms": 17.709,
+              "p99_ms": 19.179,
+              "max_ms": 19.546
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.321,
+              "stdev_ms": 0.032,
+              "min_ms": 0.276,
+              "p50_ms": 0.311,
+              "p95_ms": 0.366,
+              "p99_ms": 0.408,
+              "max_ms": 0.419
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 6.734,
+              "stdev_ms": 0.907,
+              "min_ms": 5.854,
+              "p50_ms": 6.422,
+              "p95_ms": 8.394,
+              "p99_ms": 9.543,
+              "max_ms": 9.83
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.183,
+              "stdev_ms": 0.128,
+              "min_ms": 0.121,
+              "p50_ms": 0.138,
+              "p95_ms": 0.327,
+              "p99_ms": 0.613,
+              "max_ms": 0.684
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 9.742,
+              "stdev_ms": 1.471,
+              "min_ms": 8.486,
+              "p50_ms": 9.251,
+              "p95_ms": 12.844,
+              "p99_ms": 14.268,
+              "max_ms": 14.624
+            }
+          },
+          "20": {
+            "throughput_qps": 87.432,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 10.995,
+              "stdev_ms": 2.583,
+              "min_ms": 7.515,
+              "p50_ms": 11.432,
+              "p95_ms": 14.134,
+              "p99_ms": 17.049,
+              "max_ms": 17.778
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.286,
+              "stdev_ms": 0.087,
+              "min_ms": 0.179,
+              "p50_ms": 0.303,
+              "p95_ms": 0.403,
+              "p99_ms": 0.425,
+              "max_ms": 0.43
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 5.564,
+              "stdev_ms": 1.753,
+              "min_ms": 3.611,
+              "p50_ms": 5.601,
+              "p95_ms": 7.349,
+              "p99_ms": 10.561,
+              "max_ms": 11.364
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.171,
+              "stdev_ms": 0.07,
+              "min_ms": 0.098,
+              "p50_ms": 0.163,
+              "p95_ms": 0.239,
+              "p99_ms": 0.381,
+              "max_ms": 0.416
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 8.213,
+              "stdev_ms": 2.157,
+              "min_ms": 5.331,
+              "p50_ms": 8.466,
+              "p95_ms": 10.402,
+              "p99_ms": 13.516,
+              "max_ms": 14.295
+            }
+          }
+        },
+        "deep": {
+          "5": {
+            "throughput_qps": 6.771,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 147.402,
+              "stdev_ms": 288.178,
+              "min_ms": 69.174,
+              "p50_ms": 73.035,
+              "p95_ms": 328.387,
+              "p99_ms": 1151.075,
+              "max_ms": 1356.746
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.247,
+              "stdev_ms": 0.044,
+              "min_ms": 0.177,
+              "p50_ms": 0.257,
+              "p95_ms": 0.297,
+              "p99_ms": 0.325,
+              "max_ms": 0.332
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 143.101,
+              "stdev_ms": 287.986,
+              "min_ms": 65.753,
+              "p50_ms": 68.823,
+              "p95_ms": 323.42,
+              "p99_ms": 1146.071,
+              "max_ms": 1351.734
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.105,
+              "stdev_ms": 0.017,
+              "min_ms": 0.082,
+              "p50_ms": 0.106,
+              "p95_ms": 0.121,
+              "p99_ms": 0.146,
+              "max_ms": 0.152
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 145.202,
+              "stdev_ms": 288.065,
+              "min_ms": 67.309,
+              "p50_ms": 71.048,
+              "p95_ms": 325.841,
+              "p99_ms": 1148.464,
+              "max_ms": 1354.12
+            }
+          },
+          "10": {
+            "throughput_qps": 14.017,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 71.035,
+              "stdev_ms": 5.545,
+              "min_ms": 57.006,
+              "p50_ms": 70.563,
+              "p95_ms": 79.804,
+              "p99_ms": 80.61,
+              "max_ms": 80.811
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.224,
+              "stdev_ms": 0.039,
+              "min_ms": 0.172,
+              "p50_ms": 0.219,
+              "p95_ms": 0.278,
+              "p99_ms": 0.296,
+              "max_ms": 0.3
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 66.994,
+              "stdev_ms": 5.321,
+              "min_ms": 53.497,
+              "p50_ms": 66.188,
+              "p95_ms": 75.235,
+              "p99_ms": 76.391,
+              "max_ms": 76.68
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.113,
+              "stdev_ms": 0.02,
+              "min_ms": 0.089,
+              "p50_ms": 0.106,
+              "p95_ms": 0.145,
+              "p99_ms": 0.148,
+              "max_ms": 0.149
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 68.949,
+              "stdev_ms": 5.407,
+              "min_ms": 55.28,
+              "p50_ms": 68.376,
+              "p95_ms": 77.581,
+              "p99_ms": 78.323,
+              "max_ms": 78.509
+            }
+          },
+          "20": {
+            "throughput_qps": 15.005,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 66.314,
+              "stdev_ms": 1.745,
+              "min_ms": 63.045,
+              "p50_ms": 66.546,
+              "p95_ms": 68.424,
+              "p99_ms": 68.633,
+              "max_ms": 68.686
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.21,
+              "stdev_ms": 0.037,
+              "min_ms": 0.173,
+              "p50_ms": 0.195,
+              "p95_ms": 0.29,
+              "p99_ms": 0.296,
+              "max_ms": 0.297
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 62.13,
+              "stdev_ms": 1.68,
+              "min_ms": 59.15,
+              "p50_ms": 62.413,
+              "p95_ms": 64.442,
+              "p99_ms": 64.548,
+              "max_ms": 64.575
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.14,
+              "stdev_ms": 0.027,
+              "min_ms": 0.107,
+              "p50_ms": 0.151,
+              "p95_ms": 0.168,
+              "p99_ms": 0.205,
+              "max_ms": 0.215
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 64.208,
+              "stdev_ms": 1.708,
+              "min_ms": 60.935,
+              "p50_ms": 64.445,
+              "p95_ms": 66.369,
+              "p99_ms": 66.383,
+              "max_ms": 66.387
+            }
+          }
+        }
+      }
+    },
+    {
+      "n": 150,
+      "rss_initial_mb": 314.11,
+      "rss_final_mb": 460.39,
+      "indexing": {
+        "traditional": {
+          "approach": "traditional",
+          "processed_count": 150,
+          "vector_dimension": 35,
+          "extraction_total_ms": 1395.528,
+          "indexing_ms": 1.534,
+          "total_ms": 1403.329,
+          "index_path": "C:\\Users\\Luke\\AppData\\Local\\Temp\\cbir_arch_exp_l0pa_4nv\\data_150\\indices\\traditional.faiss",
+          "index_size_kb": 27.37,
+          "rss_after_mb": 322.61
+        },
+        "deep": {
+          "approach": "deep",
+          "processed_count": 150,
+          "vector_dimension": 384,
+          "extraction_total_ms": 10173.883,
+          "indexing_ms": 2.012,
+          "total_ms": 10182.563,
+          "index_path": "C:\\Users\\Luke\\AppData\\Local\\Temp\\cbir_arch_exp_l0pa_4nv\\data_150\\indices\\deep.faiss",
+          "index_size_kb": 231.86,
+          "rss_after_mb": 443.49
+        }
+      },
+      "search": {
+        "traditional": {
+          "5": {
+            "throughput_qps": 138.597,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 6.984,
+              "stdev_ms": 0.726,
+              "min_ms": 6.426,
+              "p50_ms": 6.759,
+              "p95_ms": 8.5,
+              "p99_ms": 9.295,
+              "max_ms": 9.494
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.184,
+              "stdev_ms": 0.007,
+              "min_ms": 0.166,
+              "p50_ms": 0.184,
+              "p95_ms": 0.194,
+              "p99_ms": 0.196,
+              "max_ms": 0.196
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.458,
+              "stdev_ms": 0.129,
+              "min_ms": 3.251,
+              "p50_ms": 3.466,
+              "p95_ms": 3.621,
+              "p99_ms": 3.646,
+              "max_ms": 3.652
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.069,
+              "stdev_ms": 0.003,
+              "min_ms": 0.064,
+              "p50_ms": 0.069,
+              "p95_ms": 0.074,
+              "p99_ms": 0.075,
+              "max_ms": 0.075
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.165,
+              "stdev_ms": 0.404,
+              "min_ms": 4.79,
+              "p50_ms": 5.056,
+              "p95_ms": 5.482,
+              "p99_ms": 6.474,
+              "max_ms": 6.722
+            }
+          },
+          "10": {
+            "throughput_qps": 137.089,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 7.039,
+              "stdev_ms": 0.445,
+              "min_ms": 6.511,
+              "p50_ms": 6.905,
+              "p95_ms": 7.708,
+              "p99_ms": 8.193,
+              "max_ms": 8.314
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.186,
+              "stdev_ms": 0.013,
+              "min_ms": 0.174,
+              "p50_ms": 0.182,
+              "p95_ms": 0.203,
+              "p99_ms": 0.225,
+              "max_ms": 0.231
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.555,
+              "stdev_ms": 0.238,
+              "min_ms": 3.179,
+              "p50_ms": 3.539,
+              "p95_ms": 3.915,
+              "p99_ms": 4.162,
+              "max_ms": 4.224
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.079,
+              "stdev_ms": 0.006,
+              "min_ms": 0.072,
+              "p50_ms": 0.079,
+              "p95_ms": 0.089,
+              "p99_ms": 0.099,
+              "max_ms": 0.102
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.232,
+              "stdev_ms": 0.255,
+              "min_ms": 4.82,
+              "p50_ms": 5.213,
+              "p95_ms": 5.599,
+              "p99_ms": 5.849,
+              "max_ms": 5.912
+            }
+          },
+          "20": {
+            "throughput_qps": 135.885,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 7.06,
+              "stdev_ms": 0.423,
+              "min_ms": 6.575,
+              "p50_ms": 6.922,
+              "p95_ms": 7.703,
+              "p99_ms": 8.131,
+              "max_ms": 8.238
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.183,
+              "stdev_ms": 0.012,
+              "min_ms": 0.161,
+              "p50_ms": 0.182,
+              "p95_ms": 0.199,
+              "p99_ms": 0.217,
+              "max_ms": 0.222
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.467,
+              "stdev_ms": 0.198,
+              "min_ms": 3.154,
+              "p50_ms": 3.453,
+              "p95_ms": 3.785,
+              "p99_ms": 3.829,
+              "max_ms": 3.84
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.099,
+              "stdev_ms": 0.007,
+              "min_ms": 0.09,
+              "p50_ms": 0.099,
+              "p95_ms": 0.112,
+              "p99_ms": 0.112,
+              "max_ms": 0.112
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.247,
+              "stdev_ms": 0.254,
+              "min_ms": 4.873,
+              "p50_ms": 5.219,
+              "p95_ms": 5.688,
+              "p99_ms": 5.71,
+              "max_ms": 5.716
+            }
+          }
+        },
+        "deep": {
+          "5": {
+            "throughput_qps": 14.01,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 71.106,
+              "stdev_ms": 7.103,
+              "min_ms": 65.649,
+              "p50_ms": 68.316,
+              "p95_ms": 86.125,
+              "p99_ms": 92.826,
+              "max_ms": 94.501
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.211,
+              "stdev_ms": 0.041,
+              "min_ms": 0.168,
+              "p50_ms": 0.192,
+              "p95_ms": 0.272,
+              "p99_ms": 0.318,
+              "max_ms": 0.329
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 67.031,
+              "stdev_ms": 6.944,
+              "min_ms": 61.783,
+              "p50_ms": 64.421,
+              "p95_ms": 81.22,
+              "p99_ms": 88.576,
+              "max_ms": 90.415
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.121,
+              "stdev_ms": 0.02,
+              "min_ms": 0.091,
+              "p50_ms": 0.121,
+              "p95_ms": 0.151,
+              "p99_ms": 0.161,
+              "max_ms": 0.163
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 69.095,
+              "stdev_ms": 6.945,
+              "min_ms": 63.845,
+              "p50_ms": 66.48,
+              "p95_ms": 83.562,
+              "p99_ms": 90.532,
+              "max_ms": 92.275
+            }
+          },
+          "10": {
+            "throughput_qps": 15.224,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 65.422,
+              "stdev_ms": 2.073,
+              "min_ms": 61.099,
+              "p50_ms": 66.071,
+              "p95_ms": 67.555,
+              "p99_ms": 68.122,
+              "max_ms": 68.264
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.193,
+              "stdev_ms": 0.027,
+              "min_ms": 0.172,
+              "p50_ms": 0.182,
+              "p95_ms": 0.252,
+              "p99_ms": 0.276,
+              "max_ms": 0.282
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 61.515,
+              "stdev_ms": 1.981,
+              "min_ms": 57.521,
+              "p50_ms": 62.075,
+              "p95_ms": 63.536,
+              "p99_ms": 63.917,
+              "max_ms": 64.012
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.123,
+              "stdev_ms": 0.017,
+              "min_ms": 0.101,
+              "p50_ms": 0.127,
+              "p95_ms": 0.145,
+              "p99_ms": 0.147,
+              "max_ms": 0.148
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 63.482,
+              "stdev_ms": 2.018,
+              "min_ms": 59.398,
+              "p50_ms": 64.112,
+              "p95_ms": 65.814,
+              "p99_ms": 66.198,
+              "max_ms": 66.294
+            }
+          },
+          "20": {
+            "throughput_qps": 14.866,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 66.93,
+              "stdev_ms": 3.295,
+              "min_ms": 59.926,
+              "p50_ms": 67.252,
+              "p95_ms": 71.895,
+              "p99_ms": 72.835,
+              "max_ms": 73.07
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.216,
+              "stdev_ms": 0.045,
+              "min_ms": 0.178,
+              "p50_ms": 0.191,
+              "p95_ms": 0.29,
+              "p99_ms": 0.312,
+              "max_ms": 0.318
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 62.579,
+              "stdev_ms": 3.131,
+              "min_ms": 56.093,
+              "p50_ms": 62.49,
+              "p95_ms": 67.495,
+              "p99_ms": 68.325,
+              "max_ms": 68.533
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.151,
+              "stdev_ms": 0.028,
+              "min_ms": 0.121,
+              "p50_ms": 0.152,
+              "p95_ms": 0.18,
+              "p99_ms": 0.208,
+              "max_ms": 0.215
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 64.846,
+              "stdev_ms": 3.249,
+              "min_ms": 57.963,
+              "p50_ms": 64.767,
+              "p95_ms": 69.981,
+              "p99_ms": 70.759,
+              "max_ms": 70.953
+            }
+          }
+        }
+      }
+    },
+    {
+      "n": 300,
+      "rss_initial_mb": 312.79,
+      "rss_final_mb": 443.52,
+      "indexing": {
+        "traditional": {
+          "approach": "traditional",
+          "processed_count": 300,
+          "vector_dimension": 35,
+          "extraction_total_ms": 2773.561,
+          "indexing_ms": 2.355,
+          "total_ms": 2783.298,
+          "index_path": "C:\\Users\\Luke\\AppData\\Local\\Temp\\cbir_arch_exp_l0pa_4nv\\data_300\\indices\\traditional.faiss",
+          "index_size_kb": 54.47,
+          "rss_after_mb": 323.13
+        },
+        "deep": {
+          "approach": "deep",
+          "processed_count": 300,
+          "vector_dimension": 384,
+          "extraction_total_ms": 20924.068,
+          "indexing_ms": 3.453,
+          "total_ms": 20935.439,
+          "index_path": "C:\\Users\\Luke\\AppData\\Local\\Temp\\cbir_arch_exp_l0pa_4nv\\data_300\\indices\\deep.faiss",
+          "index_size_kb": 463.45,
+          "rss_after_mb": 427.32
+        }
+      },
+      "search": {
+        "traditional": {
+          "5": {
+            "throughput_qps": 135.565,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 7.128,
+              "stdev_ms": 0.421,
+              "min_ms": 6.57,
+              "p50_ms": 7.079,
+              "p95_ms": 8.129,
+              "p99_ms": 8.204,
+              "max_ms": 8.222
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.189,
+              "stdev_ms": 0.02,
+              "min_ms": 0.171,
+              "p50_ms": 0.184,
+              "p95_ms": 0.205,
+              "p99_ms": 0.253,
+              "max_ms": 0.265
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.569,
+              "stdev_ms": 0.175,
+              "min_ms": 3.208,
+              "p50_ms": 3.596,
+              "p95_ms": 3.816,
+              "p99_ms": 3.834,
+              "max_ms": 3.838
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.075,
+              "stdev_ms": 0.006,
+              "min_ms": 0.066,
+              "p50_ms": 0.074,
+              "p95_ms": 0.085,
+              "p99_ms": 0.089,
+              "max_ms": 0.09
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.245,
+              "stdev_ms": 0.193,
+              "min_ms": 4.831,
+              "p50_ms": 5.283,
+              "p95_ms": 5.498,
+              "p99_ms": 5.516,
+              "max_ms": 5.52
+            }
+          },
+          "10": {
+            "throughput_qps": 131.578,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 7.328,
+              "stdev_ms": 0.513,
+              "min_ms": 6.662,
+              "p50_ms": 7.159,
+              "p95_ms": 8.229,
+              "p99_ms": 8.647,
+              "max_ms": 8.752
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.196,
+              "stdev_ms": 0.023,
+              "min_ms": 0.173,
+              "p50_ms": 0.191,
+              "p95_ms": 0.245,
+              "p99_ms": 0.261,
+              "max_ms": 0.265
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.692,
+              "stdev_ms": 0.247,
+              "min_ms": 3.237,
+              "p50_ms": 3.649,
+              "p95_ms": 3.988,
+              "p99_ms": 4.386,
+              "max_ms": 4.486
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.088,
+              "stdev_ms": 0.007,
+              "min_ms": 0.08,
+              "p50_ms": 0.087,
+              "p95_ms": 0.098,
+              "p99_ms": 0.108,
+              "max_ms": 0.111
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.477,
+              "stdev_ms": 0.277,
+              "min_ms": 4.971,
+              "p50_ms": 5.42,
+              "p95_ms": 6.065,
+              "p99_ms": 6.245,
+              "max_ms": 6.29
+            }
+          },
+          "20": {
+            "throughput_qps": 131.773,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 7.277,
+              "stdev_ms": 0.346,
+              "min_ms": 6.839,
+              "p50_ms": 7.273,
+              "p95_ms": 7.536,
+              "p99_ms": 8.365,
+              "max_ms": 8.573
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.187,
+              "stdev_ms": 0.006,
+              "min_ms": 0.171,
+              "p50_ms": 0.186,
+              "p95_ms": 0.196,
+              "p99_ms": 0.198,
+              "max_ms": 0.199
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.504,
+              "stdev_ms": 0.126,
+              "min_ms": 3.291,
+              "p50_ms": 3.486,
+              "p95_ms": 3.69,
+              "p99_ms": 3.744,
+              "max_ms": 3.758
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.106,
+              "stdev_ms": 0.005,
+              "min_ms": 0.1,
+              "p50_ms": 0.105,
+              "p95_ms": 0.114,
+              "p99_ms": 0.12,
+              "max_ms": 0.121
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.386,
+              "stdev_ms": 0.139,
+              "min_ms": 5.158,
+              "p50_ms": 5.377,
+              "p95_ms": 5.585,
+              "p99_ms": 5.649,
+              "max_ms": 5.665
+            }
+          }
+        },
+        "deep": {
+          "5": {
+            "throughput_qps": 13.741,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 72.506,
+              "stdev_ms": 7.313,
+              "min_ms": 67.139,
+              "p50_ms": 69.573,
+              "p95_ms": 91.17,
+              "p99_ms": 92.622,
+              "max_ms": 92.985
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.236,
+              "stdev_ms": 0.04,
+              "min_ms": 0.172,
+              "p50_ms": 0.237,
+              "p95_ms": 0.291,
+              "p99_ms": 0.293,
+              "max_ms": 0.293
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 68.331,
+              "stdev_ms": 7.052,
+              "min_ms": 62.696,
+              "p50_ms": 65.209,
+              "p95_ms": 86.761,
+              "p99_ms": 87.619,
+              "max_ms": 87.833
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.144,
+              "stdev_ms": 0.035,
+              "min_ms": 0.107,
+              "p50_ms": 0.142,
+              "p95_ms": 0.201,
+              "p99_ms": 0.232,
+              "max_ms": 0.24
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 70.447,
+              "stdev_ms": 7.151,
+              "min_ms": 65.085,
+              "p50_ms": 67.428,
+              "p95_ms": 88.926,
+              "p99_ms": 90.132,
+              "max_ms": 90.433
+            }
+          },
+          "10": {
+            "throughput_qps": 14.666,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 67.897,
+              "stdev_ms": 3.378,
+              "min_ms": 60.642,
+              "p50_ms": 68.36,
+              "p95_ms": 73.548,
+              "p99_ms": 73.723,
+              "max_ms": 73.766
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.213,
+              "stdev_ms": 0.034,
+              "min_ms": 0.181,
+              "p50_ms": 0.196,
+              "p95_ms": 0.267,
+              "p99_ms": 0.281,
+              "max_ms": 0.284
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 63.698,
+              "stdev_ms": 3.195,
+              "min_ms": 56.923,
+              "p50_ms": 64.145,
+              "p95_ms": 68.857,
+              "p99_ms": 69.129,
+              "max_ms": 69.197
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.145,
+              "stdev_ms": 0.025,
+              "min_ms": 0.119,
+              "p50_ms": 0.145,
+              "p95_ms": 0.181,
+              "p99_ms": 0.191,
+              "max_ms": 0.194
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 65.868,
+              "stdev_ms": 3.28,
+              "min_ms": 58.762,
+              "p50_ms": 66.235,
+              "p95_ms": 71.319,
+              "p99_ms": 71.627,
+              "max_ms": 71.704
+            }
+          },
+          "20": {
+            "throughput_qps": 14.68,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 67.792,
+              "stdev_ms": 2.229,
+              "min_ms": 63.719,
+              "p50_ms": 67.873,
+              "p95_ms": 71.854,
+              "p99_ms": 72.516,
+              "max_ms": 72.681
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.223,
+              "stdev_ms": 0.034,
+              "min_ms": 0.18,
+              "p50_ms": 0.221,
+              "p95_ms": 0.268,
+              "p99_ms": 0.27,
+              "max_ms": 0.27
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 63.221,
+              "stdev_ms": 1.962,
+              "min_ms": 59.518,
+              "p50_ms": 63.127,
+              "p95_ms": 66.276,
+              "p99_ms": 66.834,
+              "max_ms": 66.973
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.181,
+              "stdev_ms": 0.024,
+              "min_ms": 0.138,
+              "p50_ms": 0.19,
+              "p95_ms": 0.202,
+              "p99_ms": 0.203,
+              "max_ms": 0.203
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 65.618,
+              "stdev_ms": 1.985,
+              "min_ms": 61.836,
+              "p50_ms": 65.629,
+              "p95_ms": 68.905,
+              "p99_ms": 69.507,
+              "max_ms": 69.657
+            }
+          }
+        }
+      }
+    },
+    {
+      "n": 450,
+      "rss_initial_mb": 313.73,
+      "rss_final_mb": 443.44,
+      "indexing": {
+        "traditional": {
+          "approach": "traditional",
+          "processed_count": 450,
+          "vector_dimension": 35,
+          "extraction_total_ms": 4060.852,
+          "indexing_ms": 1.84,
+          "total_ms": 4071.356,
+          "index_path": "C:\\Users\\Luke\\Downloads\\clone Marlon\\projeto-pdi-III\\data\\indices\\traditional.faiss",
+          "index_size_kb": 81.57,
+          "rss_after_mb": 323.05
+        },
+        "deep": {
+          "approach": "deep",
+          "processed_count": 450,
+          "vector_dimension": 384,
+          "extraction_total_ms": 29409.534,
+          "indexing_ms": 3.391,
+          "total_ms": 29421.227,
+          "index_path": "C:\\Users\\Luke\\Downloads\\clone Marlon\\projeto-pdi-III\\data\\indices\\deep.faiss",
+          "index_size_kb": 695.04,
+          "rss_after_mb": 428.28
+        }
+      },
+      "search": {
+        "traditional": {
+          "5": {
+            "throughput_qps": 136.328,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 7.102,
+              "stdev_ms": 0.59,
+              "min_ms": 6.458,
+              "p50_ms": 6.898,
+              "p95_ms": 8.412,
+              "p99_ms": 8.699,
+              "max_ms": 8.771
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.187,
+              "stdev_ms": 0.009,
+              "min_ms": 0.171,
+              "p50_ms": 0.186,
+              "p95_ms": 0.204,
+              "p99_ms": 0.205,
+              "max_ms": 0.205
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.558,
+              "stdev_ms": 0.235,
+              "min_ms": 3.209,
+              "p50_ms": 3.536,
+              "p95_ms": 4.024,
+              "p99_ms": 4.072,
+              "max_ms": 4.084
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.074,
+              "stdev_ms": 0.005,
+              "min_ms": 0.068,
+              "p50_ms": 0.073,
+              "p95_ms": 0.08,
+              "p99_ms": 0.089,
+              "max_ms": 0.091
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.316,
+              "stdev_ms": 0.413,
+              "min_ms": 4.881,
+              "p50_ms": 5.21,
+              "p95_ms": 5.866,
+              "p99_ms": 6.547,
+              "max_ms": 6.717
+            }
+          },
+          "10": {
+            "throughput_qps": 135.738,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 7.088,
+              "stdev_ms": 0.456,
+              "min_ms": 6.651,
+              "p50_ms": 7.028,
+              "p95_ms": 7.363,
+              "p99_ms": 8.57,
+              "max_ms": 8.872
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.185,
+              "stdev_ms": 0.009,
+              "min_ms": 0.169,
+              "p50_ms": 0.184,
+              "p95_ms": 0.201,
+              "p99_ms": 0.207,
+              "max_ms": 0.208
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.51,
+              "stdev_ms": 0.154,
+              "min_ms": 3.259,
+              "p50_ms": 3.515,
+              "p95_ms": 3.741,
+              "p99_ms": 3.748,
+              "max_ms": 3.75
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.085,
+              "stdev_ms": 0.006,
+              "min_ms": 0.079,
+              "p50_ms": 0.083,
+              "p95_ms": 0.097,
+              "p99_ms": 0.103,
+              "max_ms": 0.104
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.301,
+              "stdev_ms": 0.163,
+              "min_ms": 5.032,
+              "p50_ms": 5.302,
+              "p95_ms": 5.489,
+              "p99_ms": 5.535,
+              "max_ms": 5.547
+            }
+          },
+          "20": {
+            "throughput_qps": 135.52,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 7.091,
+              "stdev_ms": 0.444,
+              "min_ms": 6.69,
+              "p50_ms": 7.01,
+              "p95_ms": 7.535,
+              "p99_ms": 8.496,
+              "max_ms": 8.736
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.184,
+              "stdev_ms": 0.01,
+              "min_ms": 0.168,
+              "p50_ms": 0.183,
+              "p95_ms": 0.199,
+              "p99_ms": 0.212,
+              "max_ms": 0.215
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 3.408,
+              "stdev_ms": 0.168,
+              "min_ms": 3.144,
+              "p50_ms": 3.417,
+              "p95_ms": 3.609,
+              "p99_ms": 3.691,
+              "max_ms": 3.712
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.102,
+              "stdev_ms": 0.003,
+              "min_ms": 0.098,
+              "p50_ms": 0.101,
+              "p95_ms": 0.108,
+              "p99_ms": 0.111,
+              "max_ms": 0.112
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 5.28,
+              "stdev_ms": 0.178,
+              "min_ms": 5.023,
+              "p50_ms": 5.284,
+              "p95_ms": 5.505,
+              "p99_ms": 5.561,
+              "max_ms": 5.575
+            }
+          }
+        },
+        "deep": {
+          "5": {
+            "throughput_qps": 13.327,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 74.735,
+              "stdev_ms": 7.92,
+              "min_ms": 65.197,
+              "p50_ms": 73.116,
+              "p95_ms": 90.136,
+              "p99_ms": 92.271,
+              "max_ms": 92.805
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.245,
+              "stdev_ms": 0.055,
+              "min_ms": 0.184,
+              "p50_ms": 0.239,
+              "p95_ms": 0.319,
+              "p99_ms": 0.389,
+              "max_ms": 0.406
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 70.336,
+              "stdev_ms": 7.519,
+              "min_ms": 60.972,
+              "p50_ms": 68.721,
+              "p95_ms": 85.017,
+              "p99_ms": 86.901,
+              "max_ms": 87.372
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.175,
+              "stdev_ms": 0.03,
+              "min_ms": 0.125,
+              "p50_ms": 0.171,
+              "p95_ms": 0.215,
+              "p99_ms": 0.217,
+              "max_ms": 0.217
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 72.608,
+              "stdev_ms": 7.737,
+              "min_ms": 63.205,
+              "p50_ms": 71.025,
+              "p95_ms": 87.638,
+              "p99_ms": 89.586,
+              "max_ms": 90.073
+            }
+          },
+          "10": {
+            "throughput_qps": 14.524,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 68.562,
+              "stdev_ms": 4.28,
+              "min_ms": 63.695,
+              "p50_ms": 67.425,
+              "p95_ms": 77.72,
+              "p99_ms": 78.572,
+              "max_ms": 78.784
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.206,
+              "stdev_ms": 0.029,
+              "min_ms": 0.172,
+              "p50_ms": 0.197,
+              "p95_ms": 0.258,
+              "p99_ms": 0.259,
+              "max_ms": 0.259
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 64.402,
+              "stdev_ms": 4.087,
+              "min_ms": 59.886,
+              "p50_ms": 63.282,
+              "p95_ms": 73.146,
+              "p99_ms": 73.892,
+              "max_ms": 74.079
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.168,
+              "stdev_ms": 0.025,
+              "min_ms": 0.13,
+              "p50_ms": 0.179,
+              "p95_ms": 0.201,
+              "p99_ms": 0.205,
+              "max_ms": 0.206
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 66.586,
+              "stdev_ms": 4.215,
+              "min_ms": 61.776,
+              "p50_ms": 65.435,
+              "p95_ms": 75.73,
+              "p99_ms": 76.373,
+              "max_ms": 76.534
+            }
+          },
+          "20": {
+            "throughput_qps": 15.037,
+            "e2e": {
+              "count": 20.0,
+              "mean_ms": 66.189,
+              "stdev_ms": 2.487,
+              "min_ms": 60.799,
+              "p50_ms": 66.214,
+              "p95_ms": 69.817,
+              "p99_ms": 70.457,
+              "max_ms": 70.617
+            },
+            "decode": {
+              "count": 20.0,
+              "mean_ms": 0.209,
+              "stdev_ms": 0.035,
+              "min_ms": 0.178,
+              "p50_ms": 0.19,
+              "p95_ms": 0.272,
+              "p99_ms": 0.274,
+              "max_ms": 0.274
+            },
+            "extraction": {
+              "count": 20.0,
+              "mean_ms": 61.733,
+              "stdev_ms": 2.522,
+              "min_ms": 55.205,
+              "p50_ms": 61.772,
+              "p95_ms": 65.156,
+              "p99_ms": 66.042,
+              "max_ms": 66.264
+            },
+            "search": {
+              "count": 20.0,
+              "mean_ms": 0.188,
+              "stdev_ms": 0.034,
+              "min_ms": 0.153,
+              "p50_ms": 0.186,
+              "p95_ms": 0.232,
+              "p99_ms": 0.258,
+              "max_ms": 0.264
+            },
+            "server_total": {
+              "count": 20.0,
+              "mean_ms": 64.054,
+              "stdev_ms": 2.64,
+              "min_ms": 57.193,
+              "p50_ms": 64.181,
+              "p95_ms": 67.825,
+              "p99_ms": 68.405,
+              "max_ms": 68.55
+            }
+          }
+        }
+      }
+    }
+  ],
+  "concurrency_n450": {
+    "traditional": {
+      "c1": {
+        "concurrency": 1,
+        "requests": 20,
+        "wall_seconds": 6.094,
+        "throughput_qps": 3.282,
+        "latency": {
+          "count": 20.0,
+          "mean_ms": 304.685,
+          "stdev_ms": 13.02,
+          "min_ms": 291.052,
+          "p50_ms": 303.071,
+          "p95_ms": 319.401,
+          "p99_ms": 339.77,
+          "max_ms": 344.862
+        }
+      },
+      "c4": {
+        "concurrency": 4,
+        "requests": 20,
+        "wall_seconds": 2.58,
+        "throughput_qps": 7.753,
+        "latency": {
+          "count": 20.0,
+          "mean_ms": 507.722,
+          "stdev_ms": 12.212,
+          "min_ms": 483.625,
+          "p50_ms": 509.848,
+          "p95_ms": 521.489,
+          "p99_ms": 523.05,
+          "max_ms": 523.44
+        }
+      }
+    },
+    "deep": {
+      "c1": {
+        "concurrency": 1,
+        "requests": 20,
+        "wall_seconds": 7.79,
+        "throughput_qps": 2.567,
+        "latency": {
+          "count": 20.0,
+          "mean_ms": 389.503,
+          "stdev_ms": 11.321,
+          "min_ms": 371.048,
+          "p50_ms": 388.53,
+          "p95_ms": 406.248,
+          "p99_ms": 410.338,
+          "max_ms": 411.36
+        }
+      },
+      "c4": {
+        "concurrency": 4,
+        "requests": 20,
+        "wall_seconds": 3.181,
+        "throughput_qps": 6.287,
+        "latency": {
+          "count": 20.0,
+          "mean_ms": 614.47,
+          "stdev_ms": 52.9,
+          "min_ms": 569.109,
+          "p50_ms": 600.604,
+          "p95_ms": 725.752,
+          "p99_ms": 777.918,
+          "max_ms": 790.96
+        }
+      }
+    }
+  }
+}

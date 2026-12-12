@@ -1,0 +1,292 @@
+{
+  "timestamp_utc": "20261212T003339Z",
+  "approach": "deep",
+  "repeats_per_top_k": 20,
+  "warmup_runs": 3,
+  "system_status_before": {
+    "status": "ready",
+    "collection": {
+      "total_images": 150,
+      "indexed_traditional": 150,
+      "indexed_deep": 150
+    },
+    "components": [
+      {
+        "key": "storage",
+        "name": "Catálogo SQLite + Armazenamento de Imagens",
+        "owner": "Pedro Davi (Arquiteto de Software)",
+        "status": "ready",
+        "dimension": null,
+        "indexed_vectors": null,
+        "details": "150 imagens armazenadas em disco."
+      },
+      {
+        "key": "extractor_traditional",
+        "name": "Traditional-PDI (Otsu + Morfologia + Hu/HSV/Cinza)",
+        "owner": "Thiago de Lima (Engenheiro de PDI)",
+        "status": "ready",
+        "dimension": 35,
+        "indexed_vectors": null,
+        "details": "Extração tradicional operacional."
+      },
+      {
+        "key": "extractor_deep",
+        "name": "DINOv2 (dinov2_vits14)",
+        "owner": "Thiago de Lima (Engenheiro de PDI)",
+        "status": "ready",
+        "dimension": 384,
+        "indexed_vectors": null,
+        "details": "Extração DINOv2 operacional."
+      },
+      {
+        "key": "index_traditional",
+        "name": "FAISS IndexFlatIP [Cosseno]",
+        "owner": "Cleiton Mizael (Engenheiro de Recuperação de Informação)",
+        "status": "ready",
+        "dimension": 35,
+        "indexed_vectors": 150,
+        "details": "150 vetores indexados."
+      },
+      {
+        "key": "index_deep",
+        "name": "FAISS IndexFlatIP [Cosseno]",
+        "owner": "Cleiton Mizael (Engenheiro de Recuperação de Informação)",
+        "status": "ready",
+        "dimension": 384,
+        "indexed_vectors": 150,
+        "details": "150 vetores indexados."
+      }
+    ],
+    "environment": {
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "cpu_count": 12,
+      "memory_total_mb": 16305.54,
+      "process_rss_mb": 452.48
+    }
+  },
+  "system_status_after": {
+    "status": "ready",
+    "collection": {
+      "total_images": 150,
+      "indexed_traditional": 150,
+      "indexed_deep": 150
+    },
+    "components": [
+      {
+        "key": "storage",
+        "name": "Catálogo SQLite + Armazenamento de Imagens",
+        "owner": "Pedro Davi (Arquiteto de Software)",
+        "status": "ready",
+        "dimension": null,
+        "indexed_vectors": null,
+        "details": "150 imagens armazenadas em disco."
+      },
+      {
+        "key": "extractor_traditional",
+        "name": "Traditional-PDI (Otsu + Morfologia + Hu/HSV/Cinza)",
+        "owner": "Thiago de Lima (Engenheiro de PDI)",
+        "status": "ready",
+        "dimension": 35,
+        "indexed_vectors": null,
+        "details": "Extração tradicional operacional."
+      },
+      {
+        "key": "extractor_deep",
+        "name": "DINOv2 (dinov2_vits14)",
+        "owner": "Thiago de Lima (Engenheiro de PDI)",
+        "status": "ready",
+        "dimension": 384,
+        "indexed_vectors": null,
+        "details": "Extração DINOv2 operacional."
+      },
+      {
+        "key": "index_traditional",
+        "name": "FAISS IndexFlatIP [Cosseno]",
+        "owner": "Cleiton Mizael (Engenheiro de Recuperação de Informação)",
+        "status": "ready",
+        "dimension": 35,
+        "indexed_vectors": 150,
+        "details": "150 vetores indexados."
+      },
+      {
+        "key": "index_deep",
+        "name": "FAISS IndexFlatIP [Cosseno]",
+        "owner": "Cleiton Mizael (Engenheiro de Recuperação de Informação)",
+        "status": "ready",
+        "dimension": 384,
+        "indexed_vectors": 150,
+        "details": "150 vetores indexados."
+      }
+    ],
+    "environment": {
+      "python_version": "3.11.9",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "cpu_count": 12,
+      "memory_total_mb": 16305.54,
+      "process_rss_mb": 460.39
+    }
+  },
+  "summary_by_top_k": {
+    "5": {
+      "throughput_qps": 14.01,
+      "e2e": {
+        "count": 20.0,
+        "mean_ms": 71.106,
+        "stdev_ms": 7.103,
+        "min_ms": 65.649,
+        "p50_ms": 68.316,
+        "p95_ms": 86.125,
+        "p99_ms": 92.826,
+        "max_ms": 94.501
+      },
+      "decode": {
+        "count": 20.0,
+        "mean_ms": 0.211,
+        "stdev_ms": 0.041,
+        "min_ms": 0.168,
+        "p50_ms": 0.192,
+        "p95_ms": 0.272,
+        "p99_ms": 0.318,
+        "max_ms": 0.329
+      },
+      "extraction": {
+        "count": 20.0,
+        "mean_ms": 67.031,
+        "stdev_ms": 6.944,
+        "min_ms": 61.783,
+        "p50_ms": 64.421,
+        "p95_ms": 81.22,
+        "p99_ms": 88.576,
+        "max_ms": 90.415
+      },
+      "search": {
+        "count": 20.0,
+        "mean_ms": 0.121,
+        "stdev_ms": 0.02,
+        "min_ms": 0.091,
+        "p50_ms": 0.121,
+        "p95_ms": 0.151,
+        "p99_ms": 0.161,
+        "max_ms": 0.163
+      },
+      "server_total": {
+        "count": 20.0,
+        "mean_ms": 69.095,
+        "stdev_ms": 6.945,
+        "min_ms": 63.845,
+        "p50_ms": 66.48,
+        "p95_ms": 83.562,
+        "p99_ms": 90.532,
+        "max_ms": 92.275
+      }
+    },
+    "10": {
+      "throughput_qps": 15.224,
+      "e2e": {
+        "count": 20.0,
+        "mean_ms": 65.422,
+        "stdev_ms": 2.073,
+        "min_ms": 61.099,
+        "p50_ms": 66.071,
+        "p95_ms": 67.555,
+        "p99_ms": 68.122,
+        "max_ms": 68.264
+      },
+      "decode": {
+        "count": 20.0,
+        "mean_ms": 0.193,
+        "stdev_ms": 0.027,
+        "min_ms": 0.172,
+        "p50_ms": 0.182,
+        "p95_ms": 0.252,
+        "p99_ms": 0.276,
+        "max_ms": 0.282
+      },
+      "extraction": {
+        "count": 20.0,
+        "mean_ms": 61.515,
+        "stdev_ms": 1.981,
+        "min_ms": 57.521,
+        "p50_ms": 62.075,
+        "p95_ms": 63.536,
+        "p99_ms": 63.917,
+        "max_ms": 64.012
+      },
+      "search": {
+        "count": 20.0,
+        "mean_ms": 0.123,
+        "stdev_ms": 0.017,
+        "min_ms": 0.101,
+        "p50_ms": 0.127,
+        "p95_ms": 0.145,
+        "p99_ms": 0.147,
+        "max_ms": 0.148
+      },
+      "server_total": {
+        "count": 20.0,
+        "mean_ms": 63.482,
+        "stdev_ms": 2.018,
+        "min_ms": 59.398,
+        "p50_ms": 64.112,
+        "p95_ms": 65.814,
+        "p99_ms": 66.198,
+        "max_ms": 66.294
+      }
+    },
+    "20": {
+      "throughput_qps": 14.866,
+      "e2e": {
+        "count": 20.0,
+        "mean_ms": 66.93,
+        "stdev_ms": 3.295,
+        "min_ms": 59.926,
+        "p50_ms": 67.252,
+        "p95_ms": 71.895,
+        "p99_ms": 72.835,
+        "max_ms": 73.07
+      },
+      "decode": {
+        "count": 20.0,
+        "mean_ms": 0.216,
+        "stdev_ms": 0.045,
+        "min_ms": 0.178,
+        "p50_ms": 0.191,
+        "p95_ms": 0.29,
+        "p99_ms": 0.312,
+        "max_ms": 0.318
+      },
+      "extraction": {
+        "count": 20.0,
+        "mean_ms": 62.579,
+        "stdev_ms": 3.131,
+        "min_ms": 56.093,
+        "p50_ms": 62.49,
+        "p95_ms": 67.495,
+        "p99_ms": 68.325,
+        "max_ms": 68.533
+      },
+      "search": {
+        "count": 20.0,
+        "mean_ms": 0.151,
+        "stdev_ms": 0.028,
+        "min_ms": 0.121,
+        "p50_ms": 0.152,
+        "p95_ms": 0.18,
+        "p99_ms": 0.208,
+        "max_ms": 0.215
+      },
+      "server_total": {
+        "count": 20.0,
+        "mean_ms": 64.846,
+        "stdev_ms": 3.249,
+        "min_ms": 57.963,
+        "p50_ms": 64.767,
+        "p95_ms": 69.981,
+        "p99_ms": 70.759,
+        "max_ms": 70.953
+      }
+    }
+  },
+  "csv_file": "C:\\Users\\Luke\\Downloads\\clone Marlon\\projeto-pdi-III\\experiments\\architect\\results\\benchmark_deep_20261212T003339Z.csv"
+}

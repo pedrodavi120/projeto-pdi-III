@@ -15,7 +15,7 @@
 ## 2. Variáveis do Experimento
 
 ### 2.1 Variáveis Independentes (Manipuladas)
-1. **Volume da coleção ($N$):** número de imagens indexadas — níveis planejados: $N \in \{50, 200, 500, 1000\}$ (ajustável conforme tamanho final da base da equipe).
+1. **Volume da coleção ($N$):** número de imagens indexadas — níveis executados sobre a base *Swedish Leaf* de 450 imagens: $N \in \{50, 150, 300, 450\}$.
 2. **Abordagem de extração:** `traditional` (PDI) vs. `deep` (DINOv2).
 3. **Quantidade de resultados solicitados (`top_k`):** $\{5, 10, 20\}$.
 4. **Concorrência de clientes:** requisições sequenciais ($C = 1$) vs. requisições concorrentes ($C \in \{1, 4\}$).
