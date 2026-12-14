@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Activity, Database, Search, Sparkles } from "lucide-react";
+import { Activity, Database, Search } from "lucide-react";
 import { fetchSystemStatus } from "./api/client";
 import { CollectionView } from "./components/CollectionView";
 import { SearchView } from "./components/SearchView";
@@ -14,22 +14,29 @@ export function App() {
   const [statusError, setStatusError] = useState<string | null>(null);
   const [isLoadingStatus, setIsLoadingStatus] = useState(true);
 
-  const loadStatus = useCallback(async () => {
+  const loadStatus = useCallback(async (retries = 0) => {
     setIsLoadingStatus(true);
-    try {
-      const data = await fetchSystemStatus();
-      setSystemStatus(data);
-      setStatusError(null);
-    } catch (err) {
-      setSystemStatus(null);
-      setStatusError(err instanceof Error ? err.message : "Servidor indisponível.");
-    } finally {
-      setIsLoadingStatus(false);
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const data = await fetchSystemStatus();
+        setSystemStatus(data);
+        setStatusError(null);
+        setIsLoadingStatus(false);
+        return;
+      } catch (err) {
+        if (attempt < retries) {
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+          continue;
+        }
+        setSystemStatus(null);
+        setStatusError(err instanceof Error ? err.message : "Servidor indisponível.");
+      }
     }
+    setIsLoadingStatus(false);
   }, []);
 
   useEffect(() => {
-    void loadStatus();
+    void loadStatus(4);
   }, [loadStatus]);
 
   return (
@@ -41,9 +48,7 @@ export function App() {
       <header className="app-header">
         <div className="header-bar">
           <div className="brand">
-            <div className="brand-mark" aria-hidden="true">
-              <Sparkles size={18} strokeWidth={1.75} />
-            </div>
+            <img src="/logo-ufrn.png" alt="UFRN" className="brand-logo" />
             <div className="brand-text">
               <h1>Busca Visual</h1>
               <p>TAD0018 • EAJ/UFRN</p>
