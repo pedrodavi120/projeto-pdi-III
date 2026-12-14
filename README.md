@@ -165,5 +165,5 @@ Enquanto esses módulos não forem implementados, o sistema permanece **100% ope
 Conforme especificado em `docs/Projeto_da_Unidade_III.pdf`:
 - Todos os artefatos (código-fonte, documentação, relatórios individuais ABNT NBR 10719 e slides) devem ser compactados em `.zip` e enviados pelo SIGAA.
 - **Limite de tamanho (15 MB):** caso a base de imagens em `data/images/` ultrapasse o limite do SIGAA, exclua os arquivos de imagem binários do `.zip` e registre abaixo o link público do repositório da base de imagens:
-  - **Link da base de imagens (se > 15 MB):** `[INSERIR LINK DO REPOSITÓRIO EXTERNO QUANDO APLICÁVEL]`
+  - **Link da base de imagens (se > 15 MB):** `https://github.com/pedrodavi120/projeto-pdi-III/tree/main/data/images`
 - Antes de gerar o `.zip`, remova ambientes locais pesados (`.venv/`, `frontend/node_modules/`, `frontend/dist/`, `__pycache__/`).
