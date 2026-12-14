@@ -10,12 +10,15 @@ from app.api.v1.routes_collection import router as collection_router
 from app.api.v1.routes_search import router as search_router
 from app.api.v1.routes_system import router as system_router
 from app.api.v1.schemas import ErrorResponse
+from app.core.bootstrap import ensure_data_ready
 from app.core.container import AppContainer
 from app.core.exceptions import AppError
 
 
 def create_app(container: AppContainer | None = None) -> FastAPI:
     # Aceita container injetado nos testes
+    if container is None:
+        ensure_data_ready()
     active_container = container or AppContainer.build()
     settings = active_container.settings
 
